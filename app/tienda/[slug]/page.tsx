@@ -175,7 +175,7 @@ export default async function ProductoPage({ params }: { params: Promise<Params>
 
           <div className="space-y-12 lg:col-span-7">
             <div>
-              <h2 className="text-h3">{audios ? copy.includesAudios : copy.includes}</h2>
+              <h2 className="text-h3">{producto.incluyeTitulo ?? (audios ? copy.includesAudios : copy.includes)}</h2>
               <ul className="mt-5 divide-y divide-ciruela/10 border-y border-ciruela/10">
                 {producto.incluye.map((item) => (
                   <li key={item.titulo} className="flex items-baseline justify-between gap-6 py-3.5">

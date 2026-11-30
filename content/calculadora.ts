@@ -62,7 +62,7 @@ export const calculadoraHub = {
     ],
   },
   comparativa: {
-    eyebrow: "Gratis y completa",
+    eyebrow: "Calculadora y análisis",
     title: "Empieza gratis. Profundiza cuando quieras.",
     gratis: {
       title: "Calculadora gratuita",
@@ -76,10 +76,9 @@ export const calculadoraHub = {
     completa: {
       title: "Análisis de tu matriz",
       items: [
-        "Análisis de tu esencia, tus talentos y tu poder",
-        "Tu karma material y tu bagaje kármico",
-        "El canal del dinero y el canal de las relaciones",
-        "Y mucho más",
+        "Cómo te ven los demás, tu talento y tu esencia",
+        "Tus dificultades materiales y las internas",
+        "Tu trabajo idóneo y tu pareja ideal",
         "En una sesión en directo de 50 minutos, por Zoom, con vídeo",
       ],
       cta: "Ver el análisis",
@@ -195,11 +194,10 @@ export const calculadoraIndividual = {
   pdf: { short: "Descargar PDF" },
   descubrelo: "Descúbrelo. Pide tu análisis",
   completa: {
-    eyebrow: "Tu análisis completo",
+    eyebrow: "Tu análisis",
     title: "Esto es solo el principio.",
-    text: "En tu análisis interpreto tu matriz entera, a fondo y de forma personal, para que sepas qué hacer con lo que descubres.",
-    claves: ["Análisis de tu esencia", "Tus talentos", "Tu karma material", "Tu bagaje kármico", "Tu poder", "El canal del dinero", "El canal de las relaciones"],
-    mas: "Y mucho más.",
+    text: "En tu análisis interpreto tu matriz de forma personal, para que sepas qué hacer con lo que descubres.",
+    claves: ["Cómo te ven los demás", "Tu talento", "Dificultades materiales", "Dificultades a nivel interno", "Tu esencia", "Trabajo idóneo", "Pareja ideal"],
     formato: "Lo vemos en una sesión en directo de 50 minutos, por Zoom. Te envío el vídeo de la sesión.",
     info: "Prefiero preguntar antes",
   },
@@ -225,7 +223,7 @@ export const calculadoraFaqs: Faq[] = [
   {
     question: "¿En qué se diferencia del análisis?",
     answer:
-      "La calculadora te muestra las energías principales de tu matriz con una lectura general. En el análisis interpreto tu matriz entera, a fondo y de forma personal, en una sesión en directo de 50 minutos, por Zoom, que te envío grabada.",
+      "La calculadora te muestra las energías principales de tu matriz con una lectura general. En el análisis interpreto tu matriz de forma personal, en una sesión en directo de 50 minutos, por Zoom, que te envío grabada.",
   },
   {
     question: "¿La Matriz del Destino es tarot?",

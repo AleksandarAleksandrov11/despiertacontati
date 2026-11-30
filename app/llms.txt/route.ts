@@ -68,7 +68,7 @@ ${tienda()}
 ${calculadoraHub.subtitle}
 - [Matriz del Destino](${absoluteUrl(rutasCalculadora.individual)}): con la fecha de nacimiento muestra la matriz completa, la energía personal, el centro, el talento, el linaje y los cuatro propósitos, con un PDF gratuito.
 - [Arcano Personal y Código Personal](${absoluteUrl(rutasCalculadora.codigo)}): tarot numerológico. Con la fecha de nacimiento muestra el arcano personal (la carta personal) y las cinco cartas del Código Personal, con el método Tarot Pragmático de Raúl Muñoz Jara y un PDF gratuito.
-El análisis completo de la matriz, en una sesión en directo de 50 minutos con Tati, se pide por WhatsApp desde la propia calculadora.
+El análisis de la matriz, en una sesión en directo de 50 minutos con Tati, se pide por WhatsApp desde la propia calculadora.
 
 ## Contacto
 - Web: ${site.url}

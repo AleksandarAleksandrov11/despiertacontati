@@ -537,7 +537,6 @@ function PaginaVenta({ datos, recursos }: { datos: DatosPdf; recursos: Recursos 
           </View>
         ))}
       </View>
-      <Text style={{ marginTop: 6, marginLeft: 16, fontFamily: "Cormorant", fontStyle: "italic", fontSize: 12, color: c.doradoSoft }}>{copy.mas}</Text>
       <Text style={{ marginTop: 10, fontSize: 8.8, color: "#d9cdd4" }}>{copy.formato}</Text>
 
       <View style={{ marginTop: 14, borderTopWidth: 0.6, borderTopColor: "#6e5a66", paddingTop: 12, flexDirection: "row", alignItems: "center" }}>

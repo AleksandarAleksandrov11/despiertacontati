@@ -269,7 +269,6 @@ export function CalculadoraIndividual({ producto, heading }: { producto: Product
                     </li>
                   ))}
                 </ol>
-                <p className="mt-4 font-serif text-[1.35rem] italic text-ciruela">{copy.completa.mas}</p>
                 <p className="mt-6 text-ink-soft">{copy.completa.formato}</p>
               </div>
               <div className="lg:col-span-5">

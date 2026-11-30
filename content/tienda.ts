@@ -26,6 +26,7 @@ export type Producto = {
   frase: string;
   descripcion: string;
   incluye: { titulo: string; detalle?: string }[];
+  incluyeTitulo?: string;
   duracionTotal?: string;
   formato: string;
   entrega: string;
@@ -523,19 +524,18 @@ export const productos: Producto[] = [
     categoria: "autoconocimiento",
     tipo: "sesion",
     nombre: "Análisis de la Matriz del Destino",
-    frase: "Tu Matriz del Destino completa, analizada a fondo contigo en directo.",
+    frase: "Tu Matriz del Destino, analizada contigo en directo.",
     descripcion:
-      "Analizo tu Matriz del Destino completa a partir de tu fecha de nacimiento, en una sesión en directo contigo, por Zoom, para que entiendas tu camino y sepas qué hacer con lo que descubres. La sesión se graba y te envío el vídeo para que puedas volver a verla.",
+      "Analizo tu Matriz del Destino a partir de tu fecha de nacimiento, en una sesión en directo contigo, por Zoom, para que entiendas tu camino y sepas qué hacer con lo que descubres. La sesión se graba y te envío el vídeo para que puedas volver a verla.",
+    incluyeTitulo: "Posiciones incluidas en tu análisis",
     incluye: [
-      { titulo: "Análisis de tu esencia" },
-      { titulo: "Tus talentos" },
-      { titulo: "Tu karma material" },
-      { titulo: "Tu bagaje kármico" },
-      { titulo: "Tu poder" },
-      { titulo: "El canal del dinero" },
-      { titulo: "El canal de las relaciones" },
-      { titulo: "Y mucho más" },
-      { titulo: "Vídeo de la sesión, grabada y enviada por mí" },
+      { titulo: "Cómo te ven los demás" },
+      { titulo: "Tu talento" },
+      { titulo: "Dificultades materiales" },
+      { titulo: "Dificultades a nivel interno" },
+      { titulo: "Tu esencia" },
+      { titulo: "Trabajo idóneo" },
+      { titulo: "Pareja ideal" },
     ],
     formato: "Sesión en directo de 50 minutos, con vídeo",
     entrega: "Online, por Zoom. La fecha y la hora se agendan por WhatsApp, y después te envío el vídeo de la sesión.",
