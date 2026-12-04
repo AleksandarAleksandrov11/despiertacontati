@@ -172,7 +172,7 @@ export const destacados = [
   },
   {
     title: "Crono Tarot",
-    text: "Lecturas para tu cumpleaños, una estación, un mes o una semana.",
+    text: "Tu lectura 2027, mapas de tarot por año, estación, mes o vida, y lecturas del mes y de la semana.",
     image: "tarotBaraja" as ImageKey,
     href: "/tienda#crono-tarot",
     cta: "Ver lecturas",
@@ -360,17 +360,16 @@ export const tarotPage = {
   image: "tarotFlores" as ImageKey,
   shopCta: "Ver lecturas en la tienda",
   mapa: {
-    eyebrow: "Nuevo · Mapa 2027",
+    eyebrow: "Nuevo · Lectura 2027",
     title: "Tu año, tus caminos y tus posibilidades.",
-    text: "Una lectura anual de tarot para explorar las tendencias, las oportunidades, los retos y los aprendizajes que pueden acompañarte en 2027. No es un destino escrito: es una herramienta para comprender tu momento y elegir con más conciencia.",
+    text: "Una lectura de tarot para recibir 2027 con claridad: lo que dejas atrás, lo que llega y la energía de cada mes. No es un destino escrito: es una herramienta para comprender tu momento y elegir con más conciencia.",
     cifras: [
-      { valor: "24", label: "cartas" },
+      { valor: "27", label: "cartas" },
       { valor: "12", label: "meses" },
-      { valor: "5", label: "áreas de tu vida" },
+      { valor: "7", label: "áreas de tu vida" },
     ],
-    regalo: "Black Friday, del 24 al 30 de noviembre: tu Carta Personal de 2027, de regalo.",
-    cta: "Ver el Mapa 2027",
-    href: "/tienda/mapa-2027",
+    cta: "Ver la Lectura 2027",
+    href: "/tienda/lectura-2027",
   },
   dentroFuera: {
     image: "tarotBaraja" as ImageKey,
@@ -392,12 +391,12 @@ export const tarotPage = {
     items: [
       {
         title: "Crono Tarot",
-        text: "Lecturas temporales: tu Mapa 2027, anual por tu cumpleaños, estacional, mensual y semanal.",
+        text: "Tu lectura 2027, mapas de tarot por año, estación, mes o vida, y lecturas del mes y de la semana.",
         href: "/tienda#crono-tarot",
       },
       {
         title: "Lecturas concretas",
-        text: "Tu mapa de vida, la pareja, el trabajo, la compatibilidad y el corazón.",
+        text: "La pareja, el trabajo, la compatibilidad y el corazón.",
         href: "/tienda#lecturas",
       },
       {

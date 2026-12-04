@@ -196,7 +196,7 @@ export const calculadoraIndividual = {
   completa: {
     eyebrow: "Tu análisis",
     title: "Esto es solo el principio.",
-    text: "En tu análisis interpreto tu matriz de forma personal, para que sepas qué hacer con lo que descubres.",
+    text: "En tu análisis interpreto tu matriz contigo, en directo, para que te conozcas mejor y descubras quién eres.",
     claves: ["Cómo te ven los demás", "Tu talento", "Dificultades materiales", "Dificultades a nivel interno", "Tu esencia", "Trabajo idóneo", "Pareja ideal"],
     formato: "Lo vemos en una sesión en directo de 50 minutos, por Zoom. Te envío el vídeo de la sesión.",
     info: "Prefiero preguntar antes",

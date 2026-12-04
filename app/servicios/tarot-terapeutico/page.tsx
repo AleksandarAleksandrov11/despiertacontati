@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { tarotPage } from "@/content/servicios";
-import { blackFriday, vigente } from "@/content/tienda";
 import { faqs } from "@/content/faqs";
 import { site } from "@/content/site";
 import { PageHeader } from "@/components/sections/page-header";
@@ -57,13 +56,10 @@ export default function TarotPage() {
         </Button>
       </PageHeader>
 
-      <Section tone="ciruela" id="mapa-2027" labelledBy="mapa-2027-title">
+      <Section tone="ciruela" id="lectura-2027" labelledBy="lectura-2027-title">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow={page.mapa.eyebrow} title={page.mapa.title} text={page.mapa.text} id="mapa-2027-title" tone="dark" />
-            {vigente(blackFriday) && (
-              <p className="mt-8 max-w-xl border-l border-dorado/60 pl-5 font-serif text-[1.35rem] italic leading-snug text-crema">{page.mapa.regalo}</p>
-            )}
+            <SectionHeading eyebrow={page.mapa.eyebrow} title={page.mapa.title} text={page.mapa.text} id="lectura-2027-title" tone="dark" />
             <div className="mt-10">
               <Button href={page.mapa.href} tone="dark" magnetic>
                 {page.mapa.cta}

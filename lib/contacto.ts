@@ -22,7 +22,7 @@ function todos() {
 
 function desde(producto: Producto) {
   if (producto.precio === null) return undefined;
-  const precios = [producto.precio, ...(producto.directo?.map((item) => item.precio) ?? []), ...(producto.modalidades?.map((item) => item.precio) ?? [])];
+  const precios = [producto.precio, ...(producto.directo?.map((item) => item.precio) ?? [])];
   return precios.length > 1 ? `Desde ${formatPrice(Math.min(...precios))}` : formatPrice(producto.precio);
 }
 
@@ -56,7 +56,6 @@ export function servicioDe(slug: string | null): ContactTopic | undefined {
 
 export function formatosDe(producto?: Producto): OpcionContacto[] {
   if (!producto) return [];
-  if (producto.modalidades) return producto.modalidades.map((item) => ({ value: item.nombre, label: item.nombre, detalle: formatPrice(item.precio) }));
   if (!producto.directo) return [];
   return [
     { value: producto.formato, label: producto.formato, detalle: producto.precio === null ? undefined : formatPrice(producto.precio) },

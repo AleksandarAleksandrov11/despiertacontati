@@ -18,12 +18,8 @@ import tatiSonrisa from "@/public/images/tati-sonrisa.webp";
 import mujerLuzDorada from "@/public/images/mujer-luz-dorada-manos.webp";
 import chakrasPiedras from "@/public/images/piedras-colores-chakras.webp";
 import libroAlma from "@/public/images/libro-del-alma-luz.webp";
-import tarotSol from "@/public/images/tarot-carta-sol.webp";
-import hojasEstaciones from "@/public/images/hojas-estaciones.webp";
-import cartasLunas from "@/public/images/cartas-fases-luna.webp";
 import tarotLuna from "@/public/images/tarot-carta-luna.webp";
 import agendaFlores from "@/public/images/agenda-flores.webp";
-import tiradaCristales from "@/public/images/tirada-tarot-cristales.webp";
 import tarotEnamorados from "@/public/images/tarot-enamorados-vela.webp";
 import tarotAsOros from "@/public/images/tarot-as-de-oros.webp";
 import cartasDoradas from "@/public/images/tarot-cartas-doradas.webp";
@@ -31,7 +27,7 @@ import tarotCuarzoRosa from "@/public/images/tarot-cuarzo-rosa.webp";
 import tarotErmitano from "@/public/images/tarot-ermitano-luces.webp";
 import losDosProgramas from "@/public/images/los-dos-programas.webp";
 import matrizAnalisis from "@/public/images/matriz-del-destino-analisis.webp";
-import mapa2027 from "@/public/images/mapa-2027-cartas.webp";
+import lectura2027 from "@/public/images/lectura-2027-cartas.webp";
 import escritorioVela from "@/public/images/escritorio-vela-portatil.webp";
 import habitacionCortinas from "@/public/images/habitacion-cortinas-sol.webp";
 import chakrasLino from "@/public/images/chakras-piedras-lino.webp";
@@ -134,21 +130,6 @@ export const imagenes = {
     alt: "Manos sosteniendo un libro abierto del que brota una luz dorada de pequeñas luces, como un libro del alma",
     position: "50% 50%",
   },
-  tarotSol: {
-    src: tarotSol,
-    alt: "Carta de El Sol del tarot sobre una baraja, junto a un ramillete de hierbas secas",
-    position: "40% 40%",
-  },
-  hojasEstaciones: {
-    src: hojasEstaciones,
-    alt: "Cuatro hojas en los tonos de las estaciones, del rojo al verde, sobre madera azul",
-    position: "50% 30%",
-  },
-  cartasLunas: {
-    src: cartasLunas,
-    alt: "Cartas de oráculo con las fases de la luna extendidas sobre una tela rosa",
-    position: "50% 50%",
-  },
   tarotLuna: {
     src: tarotLuna,
     alt: "Carta de La Luna del tarot sobre fondo blanco",
@@ -158,11 +139,6 @@ export const imagenes = {
     src: agendaFlores,
     alt: "Agenda abierta con un bolígrafo y ramitas de paniculata rosa sobre fondo blanco",
     position: "60% 50%",
-  },
-  tiradaCristales: {
-    src: tiradaCristales,
-    alt: "Tirada de cartas del tarot sobre fondo blanco con cristales, una concha y un atado de salvia",
-    position: "45% 50%",
   },
   tarotEnamorados: {
     src: tarotEnamorados,
@@ -199,9 +175,9 @@ export const imagenes = {
     alt: "Matriz del Destino completa, con su octograma dorado y sus puntos de energía",
     position: "50% 50%",
   },
-  mapa2027: {
-    src: mapa2027,
-    alt: "Abanico de cartas del tarot bajo el título Mapa 2027, tu año en 24 cartas",
+  lectura2027: {
+    src: lectura2027,
+    alt: "Abanico de cartas del tarot bajo el título Lectura 2027, tu año en 27 cartas",
     position: "50% 50%",
   },
   escritorioVela: {

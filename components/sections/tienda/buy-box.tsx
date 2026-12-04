@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { fichaProducto, type Producto } from "@/content/tienda";
 import { WhatsappIcon } from "@/components/ui/icons";
 import { TrackedAnchor } from "@/components/ui/tracked";
-import { buyMessage, formatPrice, isDigital, modalidadMessage } from "@/lib/tienda";
+import { buyMessage, formatPrice, isDigital } from "@/lib/tienda";
 import { cn, whatsappHref } from "@/lib/utils";
 import { PriceTag } from "./price-tag";
 
@@ -15,16 +15,6 @@ const buttonClass =
 type Opcion = { label: string; detalle?: string; precio: number | null; digital: boolean; mensaje: string; mensajeExtra?: string };
 
 function opcionesDe(producto: Producto, detalle?: string): Opcion[] | null {
-  if (producto.modalidades) {
-    return producto.modalidades.map((modalidad) => ({
-      label: modalidad.nombre,
-      detalle: modalidad.detalle,
-      precio: modalidad.precio,
-      digital: modalidad.digital,
-      mensaje: modalidadMessage(modalidad, detalle),
-      mensajeExtra: producto.extra ? modalidadMessage(modalidad, detalle, producto.extra) : undefined,
-    }));
-  }
   if (!producto.directo) return null;
   return [
     {
@@ -48,7 +38,10 @@ export function BuyBox({ producto, detalle, origen }: { producto: Producto; deta
   const copy = fichaProducto;
   const id = useId();
   const [opcion, setOpcion] = useState(0);
-  const opciones = opcionesDe(producto, detalle);
+  const [tirada, setTirada] = useState(0);
+  const nombreTirada = producto.tiradas?.[tirada]?.nombre;
+  const detalleCompleto = [detalle, nombreTirada && `Tirada: ${nombreTirada}.`].filter(Boolean).join(" ");
+  const opciones = opcionesDe(producto, detalleCompleto || undefined);
   const elegida = opciones?.[opcion];
   const [conExtra, setConExtra] = useState(false);
   const extra = conExtra ? producto.extra : undefined;
@@ -68,6 +61,31 @@ export function BuyBox({ producto, detalle, origen }: { producto: Producto; deta
         size="lg"
       />
       <h2 className="sr-only">{copy.buy.title}</h2>
+      {producto.tiradas && (
+        <fieldset className="mt-7 border-t border-ciruela/10 pt-6">
+          <legend className="eyebrow">{copy.buy.tirada}</legend>
+          <div className="mt-3 space-y-2">
+            {producto.tiradas.map((item, index) => (
+              <label
+                key={item.id}
+                className={cn(
+                  "flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-[0.95rem] transition-colors duration-300",
+                  tirada === index ? "border-ciruela bg-rosa-polvo/60" : "border-ciruela/15 hover:border-ciruela/40",
+                )}
+              >
+                <input
+                  type="radio"
+                  name={`${id}-tirada`}
+                  checked={tirada === index}
+                  onChange={() => setTirada(index)}
+                  className="size-4 shrink-0 cursor-pointer accent-ciruela"
+                />
+                {item.nombre}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {opciones && (
         <fieldset className="mt-7 border-t border-ciruela/10 pt-6">
           <legend className="eyebrow">{copy.buy.modalidad}</legend>
@@ -152,7 +170,7 @@ export function BuyBox({ producto, detalle, origen }: { producto: Producto; deta
       <div className="mt-7">
         {ready ? (
           <TrackedAnchor
-            href={whatsappHref(elegida ? (extra && elegida.mensajeExtra) || elegida.mensaje : buyMessage(producto, detalle))}
+            href={whatsappHref(elegida ? (extra && elegida.mensajeExtra) || elegida.mensaje : buyMessage(producto, detalleCompleto || undefined))}
             target="_blank"
             rel="noopener noreferrer"
             event="click_comprar_whatsapp"

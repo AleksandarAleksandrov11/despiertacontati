@@ -53,6 +53,7 @@ export function ContactForm() {
       servicio: preset,
       producto: presetOpcion,
       formato: undefined,
+      tirada: undefined,
       pdf: false,
       mensaje: "",
       nombre: "",
@@ -93,6 +94,7 @@ export function ContactForm() {
     setValue("servicio", value as ContactInput["servicio"], { shouldValidate: true });
     setValue("producto", undefined);
     setValue("formato", undefined);
+    setValue("tirada", undefined);
     setValue("pdf", false);
     window.setTimeout(() => goTo(1), 260);
   }
@@ -101,6 +103,7 @@ export function ContactForm() {
     const selected = getValues("producto") === value;
     setValue("producto", selected ? undefined : value);
     setValue("formato", undefined);
+    setValue("tirada", undefined);
     setValue("pdf", false);
   }
 
@@ -143,7 +146,7 @@ export function ContactForm() {
   }
 
   function restart() {
-    reset({ servicio: undefined, producto: undefined, formato: undefined, pdf: false, mensaje: "", nombre: "", contacto: "" });
+    reset({ servicio: undefined, producto: undefined, formato: undefined, tirada: undefined, pdf: false, mensaje: "", nombre: "", contacto: "" });
     setStep(0);
     setSentHref(null);
   }
@@ -267,6 +270,22 @@ export function ContactForm() {
                     </div>
                   </div>
                 ))}
+                {producto?.tiradas && (
+                  <div>
+                    <p className="mb-3 text-sm font-medium">{copy.tiradaTitle}</p>
+                    <div role="radiogroup" aria-label={copy.tiradaTitle} className="grid gap-3 sm:grid-cols-2">
+                      {producto.tiradas.map((option) => (
+                        <OptionCard
+                          key={option.id}
+                          label={option.nombre}
+                          detail={option.linea}
+                          selected={values.tirada === option.id}
+                          onSelect={() => setValue("tirada", values.tirada === option.id ? undefined : option.id)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {formatos.length > 0 && (
                   <div>
                     <p className="mb-3 text-sm font-medium">{copy.formatTitle}</p>

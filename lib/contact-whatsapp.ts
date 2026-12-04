@@ -21,6 +21,8 @@ export function contactWhatsappHref(values: Partial<ContactInput>) {
   if (contacto) lines.push(`*${w.contact}:* ${contacto}`);
   if (tema && values.servicio !== "no-lo-se") lines.push(`*${w.topic}:* ${tema}`);
   if (nombreProducto) lines.push(`*${w.item}:* ${nombreProducto}${opcion?.detalle ? ` (${opcion.detalle.toLowerCase()})` : ""}`);
+  const tirada = producto?.tiradas?.find((item) => item.id === values.tirada);
+  if (tirada) lines.push(`*${w.tirada}:* ${tirada.nombre}`);
   const formato = formatosDe(producto).find((item) => item.value === values.formato);
   if (formato) lines.push(`*${w.format}:* ${formato.label}${formato.detalle ? ` (${formato.detalle})` : ""}`);
   if (values.pdf) lines.push(`*${w.pdf}*`);

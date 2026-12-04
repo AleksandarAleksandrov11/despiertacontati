@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/sobre-mi", destination: "/quien-soy", statusCode: 301 },
       { source: "/tu-primera-pausa", destination: "/servicios/meditacion", permanent: true },
+      { source: "/tienda/mapa-2027", destination: "/tienda/lectura-2027", permanent: true },
+      { source: "/tienda/lectura-del-cumpleanos", destination: "/tienda/mapas-de-tarot", permanent: true },
+      { source: "/tienda/mapa-estacional", destination: "/tienda/mapas-de-tarot", permanent: true },
+      { source: "/tienda/mapa-mensual", destination: "/tienda/mapas-de-tarot", permanent: true },
+      { source: "/tienda/mapa-de-vida", destination: "/tienda/mapas-de-tarot", permanent: true },
       { source: "/tienda/matriz-del-destino", destination: "/tienda/analisis-matriz-del-destino", permanent: true },
       { source: "/tienda/pausa-y-vuelve-a-ti", destination: "/tienda/transforma-tu-bienestar", permanent: true },
       { source: "/tienda/camino-12-semanas-meditacion", destination: "/tienda/transforma-tu-bienestar", permanent: true },

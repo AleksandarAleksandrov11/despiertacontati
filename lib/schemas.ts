@@ -9,6 +9,7 @@ export const contactSchema = z.object({
   servicio: z.enum(contactTopics, { error: "Elige una opción" }),
   producto: z.optional(z.string()),
   formato: z.optional(z.string()),
+  tirada: z.optional(z.string()),
   pdf: z.optional(z.boolean()),
   mensaje: z.optional(z.string().check(z.trim(), z.maxLength(2000, "Es un poco largo; resume en menos de 2000 caracteres"))),
   nombre: z.string().check(z.trim(), z.minLength(2, "Dime tu nombre"), z.maxLength(80, "Nombre demasiado largo")),

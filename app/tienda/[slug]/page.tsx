@@ -67,7 +67,7 @@ function requirements(producto: Producto) {
   if (producto.tipo === "meditacion") return [copy.requirementsMeditation];
   if (producto.tipo === "sesion") return [copy.requirementsSession];
   if (producto.tipo === "espacio") return [copy.requirementsSpace];
-  if (producto.categoria === "autoconocimiento" || producto.slug === "lectura-del-cumpleanos" || producto.regalo) {
+  if (producto.categoria === "autoconocimiento" || producto.slug === "lectura-2027" || producto.tiradas || producto.regalo) {
     return [copy.requirementsBirthday, copy.requirementsReading];
   }
   return [producto.formato.includes("PDF") ? copy.requirementsPdf : copy.requirementsReading];
@@ -128,6 +128,28 @@ export default async function ProductoPage({ params }: { params: Promise<Params>
         <div className="grid gap-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16">
           <div className="lg:col-span-7">
             <p className="max-w-2xl text-lead">{producto.descripcion}</p>
+            {producto.beneficio && (
+              <p className="mt-8 max-w-2xl rounded-[1.25rem] bg-lavanda/70 px-7 py-6 font-serif text-[clamp(1.4rem,1.2rem+0.8vw,1.8rem)] italic leading-snug text-ciruela">
+                {producto.beneficio}
+              </p>
+            )}
+            {producto.tiradas && (
+              <div className="mt-10">
+                <h2 className="text-h3">{copy.tiradas}</h2>
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {producto.tiradas.map((item) => (
+                    <li key={item.id} className="rounded-[1.25rem] border border-ciruela/10 bg-white/60 p-5">
+                      <p className="font-serif text-[1.35rem] leading-tight">{item.nombre}</p>
+                      <p className="mt-2 text-sm text-ink-soft">{item.frase}</p>
+                      <p className="mt-3 text-sm text-malva-deep">
+                        {copy.lineaTemporal}: {item.linea}
+                        {item.cartas ? ` · ${item.cartas} cartas` : ""}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {producto.regalo && vigente(producto.regalo.ventana) && (
               <div className="mt-8 rounded-[1.25rem] bg-ciruela p-6 text-crema sm:p-8">
                 <p className="eyebrow text-dorado">{producto.regalo.eyebrow}</p>
@@ -174,46 +196,39 @@ export default async function ProductoPage({ params }: { params: Promise<Params>
           </div>
 
           <div className="space-y-12 lg:col-span-7">
-            <div>
-              <h2 className="text-h3">{producto.incluyeTitulo ?? (audios ? copy.includesAudios : copy.includes)}</h2>
-              <ul className="mt-5 divide-y divide-ciruela/10 border-y border-ciruela/10">
-                {producto.incluye.map((item) => (
-                  <li key={item.titulo} className="flex items-baseline justify-between gap-6 py-3.5">
-                    <span className="flex items-baseline gap-3">
-                      <Check size={16} strokeWidth={1.5} aria-hidden className="shrink-0 translate-y-0.5 text-malva-deep" />
-                      {item.titulo}
-                    </span>
-                    {item.detalle && <span className="nums shrink-0 font-serif text-lg text-ink-soft">{item.detalle}</span>}
-                  </li>
-                ))}
-              </ul>
-              {producto.duracionTotal && (
-                <p className="mt-4 flex justify-between gap-6 text-ink-soft">
-                  <span>{copy.total}</span>
-                  <span className="nums font-serif text-xl text-ciruela">{producto.duracionTotal}</span>
-                </p>
-              )}
-            </div>
+            {audios ? (
+              <div>
+                <h2 className="text-h3">{copy.includesAudios}</h2>
+                <ul className="mt-5 divide-y divide-ciruela/10 border-y border-ciruela/10">
+                  {producto.incluye.map((item) => (
+                    <li key={item.titulo} className="flex items-baseline justify-between gap-6 py-3.5">
+                      <span className="flex items-baseline gap-3">
+                        <Check size={16} strokeWidth={1.5} aria-hidden className="shrink-0 translate-y-0.5 text-malva-deep" />
+                        {item.titulo}
+                      </span>
+                      {item.detalle && <span className="nums shrink-0 font-serif text-lg text-ink-soft">{item.detalle}</span>}
+                    </li>
+                  ))}
+                </ul>
+                {producto.duracionTotal && (
+                  <p className="mt-4 flex justify-between gap-6 text-ink-soft">
+                    <span>{copy.total}</span>
+                    <span className="nums font-serif text-xl text-ciruela">{producto.duracionTotal}</span>
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div>
+                <h2 className="eyebrow">{producto.incluyeTitulo ?? copy.includes}</h2>
+                <p className="mt-3 text-ink-soft">{producto.incluye.map((item) => item.titulo).join(" · ")}</p>
+              </div>
+            )}
 
             <div>
               <dl className="grid gap-6 sm:grid-cols-2">
                 <div className="rounded-[1.25rem] bg-lavanda/70 p-6">
                   <dt className="eyebrow">{copy.format}</dt>
                   <dd className="mt-3 font-serif text-[1.4rem] leading-snug">{producto.formato}</dd>
-                  {producto.modalidades && (
-                    <dd className="mt-4 border-t border-ciruela/10 pt-4 text-ink">
-                      {producto.modalidades.map((item) => (
-                        <span key={item.nombre} className="nums mt-2 block first:mt-0">
-                          {item.detalle} · {formatPrice(item.precio)}
-                        </span>
-                      ))}
-                      {producto.extra && (
-                        <span className="nums mt-2 block">
-                          {producto.extra.nombre} · +{formatPrice(producto.extra.precio)}
-                        </span>
-                      )}
-                    </dd>
-                  )}
                   {producto.directo && (
                     <dd className="mt-4 border-t border-ciruela/10 pt-4 text-ink">
                       <span className="eyebrow block">{copy.directo}</span>

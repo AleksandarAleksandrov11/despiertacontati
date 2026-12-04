@@ -16,7 +16,7 @@ export function vigente(ventana?: Ventana, ahora = new Date()) {
   return hoy >= ventana.desde && hoy <= ventana.hasta;
 }
 
-export type Modalidad = { nombre: string; detalle: string; precio: number; digital: boolean; sesion: boolean };
+export type Tirada = { id: string; nombre: string; linea: string; frase: string; cartas?: number };
 
 export type Producto = {
   slug: string;
@@ -33,7 +33,8 @@ export type Producto = {
   paraQuien: string[];
   precio: number | null;
   directo?: { precio: number; duracion: string }[];
-  modalidades?: Modalidad[];
+  beneficio?: string;
+  tiradas?: Tirada[];
   extra?: { nombre: string; precio: number };
   regalo?: { eyebrow: string; title: string; text: string; items: string[]; ventana: Ventana };
   oferta?: string;
@@ -65,14 +66,14 @@ export const categorias: Categoria[] = [
     nav: "Crono Tarot",
     eyebrow: "Crono Tarot",
     title: "Lecturas en el tiempo.",
-    text: "Tu Mapa 2027, tu cumpleaños, una estación, un mes o una semana. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
+    text: "Tu lectura 2027, los mapas de tarot, la lectura del mes y la de la semana. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
   },
   {
     id: "lecturas",
     nav: "Lecturas concretas",
     eyebrow: "Lecturas concretas",
     title: "Una pregunta, una lectura.",
-    text: "Tu mapa de vida, la pareja, el trabajo, la compatibilidad y el corazón. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
+    text: "La pareja, el trabajo, la compatibilidad y el corazón. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
   },
   {
     id: "autoconocimiento",
@@ -217,112 +218,81 @@ export const productos: Producto[] = [
     imagen: "libretaEscribir",
   },
   {
-    slug: "mapa-2027",
+    slug: "lectura-2027",
     categoria: "crono-tarot",
     tipo: "lectura",
-    nombre: "Mapa 2027",
-    frase: "Tu año, tus caminos y tus posibilidades: 24 cartas para explorar tus doce meses y cinco áreas de tu vida.",
+    nombre: "Lectura 2027",
+    frase: "Tu año en 27 cartas: lo que dejas atrás, lo que llega y la energía de cada mes.",
+    beneficio: "Empezar 2027 sabiendo qué energía te acompaña, para elegir con más conciencia.",
     descripcion:
-      "Una lectura anual de tarot para explorar las tendencias, las oportunidades, los retos y los aprendizajes que pueden acompañarte durante 2027. No es un destino escrito: es una herramienta de autoconocimiento para comprender mejor tu momento y tomar decisiones con más conciencia.",
+      "Una única lectura de 27 cartas para recibir 2027 con claridad: ver qué dejas atrás y qué llega, qué energía te acompaña cada mes y en qué áreas de tu vida conviene poner atención. No es un destino escrito: es una herramienta de autoconocimiento para comprender tu momento y elegir con más conciencia.",
     incluye: [
-      { titulo: "Tu punto de partida: lo que dejas atrás, tu cosecha, tu energía, lo que tienes a favor y en contra, y lo más destacado del año", detalle: "6 cartas" },
-      { titulo: "Tu recorrido por el año: una carta para cada mes, de enero a diciembre", detalle: "12 cartas" },
-      { titulo: "Tus cinco áreas: amor y relaciones, trabajo y proyectos, dinero y recursos, familia y entorno, y crecimiento personal", detalle: "5 cartas" },
-      { titulo: "Tu consejo final para integrar todo lo que revela tu mapa", detalle: "1 carta" },
+      { titulo: "Qué dejas atrás" },
+      { titulo: "Qué has conseguido" },
+      { titulo: "Tu transformación" },
+      { titulo: "Qué llega" },
+      { titulo: "Tu carta 2027, con tu fecha de nacimiento" },
+      { titulo: "Energía personal" },
+      { titulo: "A favor" },
+      { titulo: "Retos" },
+      { titulo: "Amor" },
+      { titulo: "Entorno" },
+      { titulo: "Trabajo" },
+      { titulo: "Dinero" },
+      { titulo: "12 meses" },
+      { titulo: "Carta consejo" },
     ],
-    formato: "En vídeo o en directo",
-    entrega: "El vídeo, por WhatsApp tras confirmar el pago. La sesión en directo es online y la agendamos por WhatsApp. Si añades el PDF, te llega junto a tu lectura.",
+    formato: "Vídeo, 27 cartas",
+    entrega: entregaLectura,
     paraQuien: [
       "Quieres empezar 2027 sabiendo qué energía te acompaña cada mes.",
       "Te gusta mirar el año con perspectiva antes de tomar decisiones.",
       "Quieres saber qué áreas de tu vida pueden pedirte más atención.",
     ],
-    precio: 17,
-    modalidades: [
-      { nombre: "Guía 2027", detalle: "Tu punto de partida: las 6 primeras cartas, en vídeo", precio: 17, digital: true, sesion: false },
-      { nombre: "Mapa 2027", detalle: "La lectura completa de 24 cartas, en vídeo", precio: 24, digital: true, sesion: false },
-      { nombre: "Mapa 2027 en directo", detalle: "La lectura completa en una sesión de 50 minutos", precio: 36, digital: false, sesion: true },
-    ],
-    extra: { nombre: "Añade tu lectura en PDF", precio: 4.95 },
-    regalo: {
-      eyebrow: "Black Friday, del 24 al 30 de noviembre",
-      title: "Tu Carta Personal de 2027, de regalo.",
-      text: "Si pides tu Mapa 2027 en cualquier modalidad durante el Black Friday, te regalo tu Carta Personal del año, calculada con tu fecha de nacimiento.",
-      items: ["El arcano que te acompaña en 2027", "Su energía y su significado", "Sus aprendizajes y oportunidades", "Tu reto personal para el año"],
-      ventana: blackFriday,
-    },
-    destacado: true,
-    imagen: "mapa2027",
-  },
-  {
-    slug: "lectura-del-cumpleanos",
-    categoria: "crono-tarot",
-    tipo: "lectura",
-    nombre: "Lectura del Cumpleaños",
-    frase:
-      "Tu nuevo ciclo personal: aprendizajes, oportunidades y retos para los próximos doce meses en las diferentes áreas de tu vida.",
-    descripcion:
-      "Una lectura para explorar tu nuevo ciclo personal y descubrir los aprendizajes, las oportunidades y los retos que pueden aparecer en las diferentes áreas de tu vida durante los próximos doce meses.",
-    incluye: [{ titulo: "Lectura anual con tarot" }, { titulo: "Vídeo con la lectura" }],
-    formato: "Vídeo",
-    entrega: entregaLectura,
-    paraQuien: [
-      "Se acerca tu cumpleaños y quieres empezar el ciclo con intención.",
-      "Te gusta mirar el año que viene con perspectiva.",
-      "Quieres saber qué áreas pueden pedirte más atención.",
-    ],
-    precio: 17,
+    precio: 24,
     directo: [{ precio: 36, duracion: "50 minutos" }],
     extra: extraPdf,
     destacado: true,
-    imagen: "tarotSol",
+    imagen: "lectura2027",
   },
   {
-    slug: "mapa-estacional",
+    slug: "mapas-de-tarot",
     categoria: "crono-tarot",
     tipo: "lectura",
-    nombre: "Tu Mapa Estacional",
-    frase:
-      "La energía de una estación (primavera, verano, otoño o invierno) y los temas, retos y aprendizajes de esa etapa.",
+    nombre: "Mapas de Tarot",
+    frase: "Elige tu tirada y mira tu momento con perspectiva: un año, una estación, un mes o toda tu vida.",
+    beneficio: "Mirar tu momento con perspectiva, para entenderte mejor y elegir con más conciencia.",
     descripcion:
-      "Una lectura para explorar la energía de una estación del año (primavera, verano, otoño o invierno) y conectar con los temas, retos y aprendizajes de esa etapa.",
-    incluye: [{ titulo: "Lectura estacional con tarot" }, { titulo: "Vídeo con la lectura" }],
-    formato: "Vídeo",
-    entrega: entregaLectura,
-    paraQuien: paraLectura,
-    precio: 17,
-    directo: [{ precio: 36, duracion: "50 minutos" }],
-    extra: extraPdf,
-    destacado: false,
-    imagen: "hojasEstaciones",
-  },
-  {
-    slug: "mapa-mensual",
-    categoria: "crono-tarot",
-    tipo: "lectura",
-    nombre: "Tu Mapa Mensual",
-    frase:
-      "Lectura de 22 cartas de un mes concreto: la energía del periodo a través de siete áreas de tu vida.",
-    descripcion:
-      "Una lectura amplia centrada en un mes concreto, con 22 cartas repartidas en siete áreas. Explora la energía del periodo y descubre los temas más destacados y las áreas de tu vida que pueden requerir atención.",
+      "Elige la tirada que necesitas y recorre tu momento con calma. Todos los mapas pasan por las mismas siete áreas de tu vida y se cierran con una carta consejo: lo único que cambia es la línea del tiempo, que puede ser un año, una estación, un mes o toda tu vida.",
     incluye: [
-      { titulo: "Consultante" },
+      { titulo: "Energía personal" },
       { titulo: "A favor" },
-      { titulo: "Reto" },
+      { titulo: "Retos" },
       { titulo: "Amor" },
       { titulo: "Entorno" },
       { titulo: "Trabajo" },
       { titulo: "Dinero" },
-      { titulo: "Lectura con tarot, en vídeo" },
+      { titulo: "Línea temporal" },
+      { titulo: "Carta consejo" },
     ],
-    formato: "Vídeo, 22 cartas",
+    tiradas: [
+      { id: "cumpleanos", nombre: "Mapa de cumpleaños (anual)", linea: "12 meses", frase: "Tu nuevo año personal, mes a mes. Es la misma tirada que la Lectura 2027, pero desde tu cumpleaños." },
+      { id: "estacional", nombre: "Mapa estacional", linea: "Los meses de la estación", frase: "La energía de una estación, primavera, verano, otoño o invierno, mes a mes." },
+      { id: "mensual", nombre: "Mapa del mes", linea: "El mes en cuestión", frase: "Un mes concreto en profundidad, con sus temas y sus retos.", cartas: 22 },
+      { id: "vida", nombre: "Mapa de vida", linea: "Pasado, presente y futuro", frase: "Una visión de conjunto de tu momento vital.", cartas: 22 },
+    ],
+    formato: "Vídeo",
     entrega: entregaLectura,
-    paraQuien: paraLectura,
-    precio: 17,
+    paraQuien: [
+      "Quieres mirar tu año, una estación, un mes o tu vida con perspectiva.",
+      "Te ayuda ver tu momento ordenado por áreas.",
+      "Buscas un espejo para elegir tú, no que nadie decida por ti.",
+    ],
+    precio: 24,
     directo: [{ precio: 36, duracion: "50 minutos" }],
     extra: extraPdf,
-    destacado: false,
-    imagen: "cartasLunas",
+    destacado: true,
+    imagen: "tarotFlores",
   },
   {
     slug: "lectura-mensual",
@@ -345,12 +315,11 @@ export const productos: Producto[] = [
       { titulo: "Trabajo" },
       { titulo: "Dinero" },
       { titulo: "Consejo" },
-      { titulo: "Lectura con tarot, en vídeo" },
     ],
     formato: "Vídeo, 16 cartas",
     entrega: entregaLectura,
     paraQuien: paraLectura,
-    precio: 8,
+    precio: 12,
     directo: [{ precio: 27, duracion: "30 minutos" }],
     extra: extraPdf,
     destacado: false,
@@ -361,11 +330,17 @@ export const productos: Producto[] = [
     categoria: "crono-tarot",
     tipo: "lectura",
     nombre: "Lectura semanal",
-    frase: "Tendencias de la semana, retos que puedes afrontar y oportunidades que conviene aprovechar.",
+    frase: "Lectura de 5 cartas para empezar la semana con claridad y saber qué tener en cuenta.",
     descripcion:
-      "Una visión de la semana para reconocer las tendencias, los retos que puedes afrontar y las oportunidades que conviene aprovechar.",
-    incluye: [{ titulo: "Lectura semanal con tarot" }, { titulo: "Vídeo con la lectura" }],
-    formato: "Vídeo",
+      "Una lectura de 5 cartas para empezar la semana con claridad: saber qué energía te acompaña, qué tienes a favor y qué retos pueden aparecer, y quedarte con un consejo para afrontarla con más conciencia.",
+    incluye: [
+      { titulo: "Energía del consultante" },
+      { titulo: "A favor" },
+      { titulo: "Retos" },
+      { titulo: "Lo más destacado" },
+      { titulo: "Consejo" },
+    ],
+    formato: "Vídeo, 5 cartas",
     entrega: entregaLectura,
     paraQuien: paraLectura,
     precio: 8,
@@ -373,36 +348,6 @@ export const productos: Producto[] = [
     extra: extraPdf,
     destacado: false,
     imagen: "agendaFlores",
-  },
-  {
-    slug: "mapa-de-vida",
-    categoria: "lecturas",
-    tipo: "lectura",
-    nombre: "Tu Mapa de Vida",
-    frase: "Lectura de 22 cartas que explora siete ámbitos de tu vida a través del pasado, el presente y el futuro.",
-    descripcion:
-      "Te ayuda a comprender tu situación, reconocer desafíos y descubrir nuevas perspectivas para avanzar con mayor claridad.",
-    incluye: [
-      { titulo: "Consultante" },
-      { titulo: "A favor" },
-      { titulo: "En contra" },
-      { titulo: "Amor" },
-      { titulo: "Entorno" },
-      { titulo: "Trabajo" },
-      { titulo: "Dinero" },
-    ],
-    formato: "Vídeo",
-    entrega: entregaLectura,
-    paraQuien: [
-      "Quieres una visión completa de tu momento vital.",
-      "Estás en un cruce de caminos y necesitas ver el conjunto.",
-      "Te apetece una lectura amplia y no de una sola pregunta.",
-    ],
-    precio: 17,
-    directo: [{ precio: 36, duracion: "50 minutos" }],
-    extra: extraPdf,
-    destacado: false,
-    imagen: "tiradaCristales",
   },
   {
     slug: "lectura-de-la-pareja",
@@ -524,10 +469,11 @@ export const productos: Producto[] = [
     categoria: "autoconocimiento",
     tipo: "sesion",
     nombre: "Análisis de la Matriz del Destino",
-    frase: "Tu Matriz del Destino, analizada contigo en directo.",
+    frase: "Descubre quién eres a través de tu Matriz del Destino, analizada contigo en directo.",
+    beneficio: "Conocerte mejor y descubrir quién eres, para elegir con más conciencia.",
     descripcion:
-      "Analizo tu Matriz del Destino a partir de tu fecha de nacimiento, en una sesión en directo contigo, por Zoom, para que entiendas tu camino y sepas qué hacer con lo que descubres. La sesión se graba y te envío el vídeo para que puedas volver a verla.",
-    incluyeTitulo: "Posiciones incluidas en tu análisis",
+      "Una sesión en directo contigo, por Zoom, para conocerte mejor y descubrir quién eres a partir de tu fecha de nacimiento. La sesión se graba y te envío el vídeo para que puedas volver a verla.",
+    incluyeTitulo: "Posiciones incluidas",
     incluye: [
       { titulo: "Cómo te ven los demás" },
       { titulo: "Tu talento" },
@@ -675,7 +621,7 @@ export const productos: Producto[] = [
   },
 ];
 
-export const inicioPreview = ["mapa-2027", "transforma-tu-bienestar", "tu-codigo-personal"];
+export const inicioPreview = ["lectura-2027", "transforma-tu-bienestar", "tu-codigo-personal"];
 
 export const tiendaPage = {
   eyebrow: "Tienda",
@@ -686,7 +632,6 @@ export const tiendaPage = {
     details: "Ver detalles",
     onRequest: "Precio a consultar",
     directo: (precio: string) => `En directo desde ${precio}`,
-    modalidades: "En vídeo o en directo",
     info: "Pide información",
     calculate: "Calcular gratis",
   },
@@ -720,6 +665,8 @@ export const tiendaPage = {
 export const fichaProducto = {
   back: "Volver a la tienda",
   includes: "Qué incluye",
+  tiradas: "Elige tu mapa",
+  lineaTemporal: "Línea temporal",
   includesAudios: "Audios",
   total: "Duración total aproximada",
   format: "Formato",
@@ -740,6 +687,7 @@ export const fichaProducto = {
   buy: {
     title: "Comprar",
     modalidad: "Elige cómo la quieres",
+    tirada: "Elige tu tirada",
     enDirecto: (duracion: string) => `En directo, ${duracion}`,
     terms: "He leído y acepto las",
     termsLink: "condiciones de compra",
