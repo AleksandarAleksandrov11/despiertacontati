@@ -362,7 +362,7 @@ export const tarotPage = {
   mapa: {
     eyebrow: "Nuevo · Lectura 2027",
     title: "Tu año, tus caminos y tus posibilidades.",
-    text: "Una lectura de tarot para recibir 2027 con claridad: lo que dejas atrás, lo que llega y la energía de cada mes. No es un destino escrito: es una herramienta para comprender tu momento y elegir con más conciencia.",
+    text: "Una lectura de tarot para recibir 2027 con claridad: lo que dejas atrás, lo que llega y la energía que te acompaña. No es un destino escrito: es una herramienta para comprender tu momento y elegir con más conciencia.",
     cifras: [
       { valor: "27", label: "cartas" },
       { valor: "12", label: "meses" },

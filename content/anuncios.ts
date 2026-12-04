@@ -34,7 +34,7 @@ export const anuncios: Anuncio[] = [
     title: "Lectura 2027",
     status: "Ya disponible en la tienda",
     modality: "En vídeo o en directo",
-    text: "Tu año en 27 cartas: lo que dejas atrás, lo que llega y la energía de cada mes, con tu carta 2027 calculada con tu fecha de nacimiento.",
+    text: "Tu año en 27 cartas: lo que dejas atrás, lo que llega y la energía que te acompaña, con tu carta 2027 calculada con tu fecha de nacimiento.",
     cta: { kind: "enlace", label: "Ver la Lectura 2027", href: "/tienda/lectura-2027" },
   },
   {
