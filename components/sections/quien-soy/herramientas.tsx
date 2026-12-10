@@ -1,4 +1,4 @@
-import { CalendarDays, Feather, Flower2, HandHeart, HouseHeart, Layers, type LucideIcon } from "lucide-react";
+import { Feather, Flower2, HandHeart, HouseHeart, type LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import { ChakrasIcon, MatrizIcon, PenduloIcon, TarotIcon } from "@/components/ui/icons";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -14,8 +14,6 @@ const icons: Record<string, IconComponent> = {
   meditacion: Flower2,
   tarot: TarotIcon,
   matriz: MatrizIcon,
-  codigo: CalendarDays,
-  carta: Layers,
 };
 
 export function Herramientas({ eyebrow, title, items }: { eyebrow: string; title: string; items: { name: string; icon: string }[] }) {
@@ -24,7 +22,7 @@ export function Herramientas({ eyebrow, title, items }: { eyebrow: string; title
       <div>
         <SectionHeading eyebrow={eyebrow} title={title} id="herramientas-title" />
       </div>
-      <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+      <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {items.map((item) => {
           const Icon = icons[item.icon];
           return (

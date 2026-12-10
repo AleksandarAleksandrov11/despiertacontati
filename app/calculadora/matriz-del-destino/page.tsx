@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { calculadoraFaqs, calculadoraHub, calculadoraIndividual, rutasCalculadora } from "@/content/calculadora";
+import { calculadoraFaqs, calculadoraIndividual, calculadoraQueEs, rutasCalculadora } from "@/content/calculadora";
 import { getProducto } from "@/content/tienda";
 import { CalculadoraIndividual } from "@/components/sections/calculadora/calculadora-individual";
 import { HeroFallback, HeroHeading } from "@/components/sections/calculadora/hero-heading";
 import { FaqSection } from "@/components/sections/faq-section";
 import { BrandSymbol } from "@/components/ui/brand-symbol";
-import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -26,14 +25,13 @@ export default function MatrizIndividualPage() {
   const producto = getProducto("analisis-matriz-del-destino");
   if (!producto) notFound();
   const heading = <HeroHeading eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.subtitle} />;
-  const codigo = calculadoraHub.opciones[1]!;
 
   return (
     <>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Calculadoras", path: rutasCalculadora.hub },
-          { name: "Matriz del Destino", path: rutasCalculadora.individual },
+          { name: "La Matriz del Destino", path: "/servicios/matriz-del-destino" },
+          { name: "Calculadora", path: rutasCalculadora.individual },
         ])}
       />
       <Suspense fallback={<HeroFallback heading={heading} campos={1} />}>
@@ -43,25 +41,15 @@ export default function MatrizIndividualPage() {
       <Section tone="salvia" labelledBy="que-es-matriz">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow={calculadoraHub.queEs.eyebrow} title={calculadoraHub.queEs.title} id="que-es-matriz" />
-            {calculadoraHub.queEs.paragraphs.map((paragraph) => (
+            <SectionHeading eyebrow={calculadoraQueEs.eyebrow} title={calculadoraQueEs.title} id="que-es-matriz" />
+            {calculadoraQueEs.paragraphs.map((paragraph) => (
               <p key={paragraph} className="mt-5 max-w-2xl text-lead text-ink-soft">
                 {paragraph}
               </p>
             ))}
           </div>
-          <div className="lg:col-span-5">
-            <div className="rounded-[1.5rem] bg-rosa-deep p-8 text-crema sm:p-10">
-              <BrandSymbol size={120} eager={false} className="h-auto w-24 animate-[spin_60s_linear_infinite] motion-reduce:animate-none" />
-              <p className="eyebrow mt-6 text-crema">{codigo.tag}</p>
-              <p className="mt-3 font-serif text-[2rem] leading-tight">{codigo.title}</p>
-              <p className="mt-3 text-crema">{codigo.text}</p>
-              <div className="mt-7">
-                <Button href={rutasCalculadora.codigo} tone="dark">
-                  {codigo.cta}
-                </Button>
-              </div>
-            </div>
+          <div className="flex justify-center lg:col-span-5">
+            <BrandSymbol size={360} eager={false} className="h-auto w-full max-w-[20rem] animate-[spin_120s_linear_infinite] motion-reduce:animate-none" />
           </div>
         </div>
       </Section>

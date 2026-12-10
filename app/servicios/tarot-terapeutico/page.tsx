@@ -16,7 +16,7 @@ import { TiltCard } from "@/components/ui/tilt-card";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const description =
-  "Tarot terapéutico online: Crono Tarot, lecturas concretas en vídeo, con PDF opcional, sesiones en directo de 30 o 50 minutos y tu carta del día. Para decidir tú.";
+  "Tarot terapéutico online: Mapas de Tarot, lecturas concretas en vídeo, con PDF opcional, sesiones en directo de 30 o 50 minutos y tu carta del día. Para decidir tú.";
 
 const accents = ["var(--color-chakra-plexo)", "var(--color-chakra-corazon)", "var(--color-chakra-tercer-ojo)"];
 
@@ -48,7 +48,7 @@ export default function TarotPage() {
         ]}
       />
       <PageHeader eyebrow={page.eyebrow} title={page.title} subtitle={page.subtitle} image={page.image} tone="crema">
-        <Button href="/tienda#crono-tarot" magnetic>
+        <Button href="/tienda#mapas-de-tarot" magnetic>
           {page.shopCta}
         </Button>
         <Button href={site.social.tarot.url} variant="link" icon={<InstagramIcon size={18} />}>
@@ -173,7 +173,7 @@ export default function TarotPage() {
       </Section>
 
       <FaqSection faqs={faqs.tarot} />
-      <CtaBlock title={page.cta.title} text={page.cta.text} whatsappMessage={page.ctaWhatsapp} primary={{ label: page.shopCta, href: "/tienda#crono-tarot" }} />
+      <CtaBlock title={page.cta.title} text={page.cta.text} whatsappMessage={page.ctaWhatsapp} primary={{ label: page.shopCta, href: "/tienda#mapas-de-tarot" }} />
     </>
   );
 }

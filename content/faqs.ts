@@ -17,7 +17,7 @@ const dondeFaq: Faq = {
 const reikiOnlineFaq: Faq = {
   question: "¿El Reiki funciona online?",
   answer:
-    "Sí. Tú te tumbas en casa, tranquila, y yo te envío el Reiki a distancia. Solo necesitas un sitio cómodo donde nadie te interrumpa.",
+    "Sí. Puedo enviarte el Reiki a distancia, y no siempre hace falta que coincidamos a una hora concreta. Lo hablamos por WhatsApp y te cuento cómo hacerlo.",
 };
 
 const reservarFaq: Faq = {
@@ -119,7 +119,7 @@ export const faqs = {
     },
     {
       question: "¿Cuándo empiezan los grupos?",
-      answer: "Empezamos el 26 de noviembre con una clase gratuita online. Después hay clases en diciembre y en enero: tienes las fechas en la agenda del tablón y de la página de Meditación. Escríbeme y te apunto.",
+      answer: "Hay clases online en directo en diciembre y en enero: tienes las fechas en la agenda del tablón y de la página de Meditación. Escríbeme y te apunto.",
     },
     disclaimerFaq,
   ],
@@ -153,7 +153,7 @@ export const faqs = {
     {
       question: "¿La Matriz del Destino es tarot?",
       answer:
-        "No. Se calcula con tu fecha de nacimiento y usa la energía de los 22 arcanos mayores, pero no es una tirada de cartas. El Código Personal y la Carta Personal sí son tarot numerológico.",
+        "No. Se calcula con tu fecha de nacimiento y usa la energía de los 22 arcanos mayores, pero no es una tirada de cartas.",
     },
     lecturaFaq,
     disclaimerFaq,

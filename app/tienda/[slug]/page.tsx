@@ -18,9 +18,9 @@ type Params = { slug: string };
 
 const seoSuffix: Record<Producto["categoria"], string> = {
   meditaciones: "meditaciones guiadas para descargar",
-  "crono-tarot": "Crono Tarot online",
+  "mapas-de-tarot": "Mapas de Tarot online",
   lecturas: "lectura de tarot online",
-  autoconocimiento: "autoconocimiento online",
+  autoconocimiento: "Matriz del Destino online",
   sesiones: "tarot online",
   terapias: "terapia energética online",
   espacios: "limpieza energética a distancia",
@@ -67,7 +67,7 @@ function requirements(producto: Producto) {
   if (producto.tipo === "meditacion") return [copy.requirementsMeditation];
   if (producto.tipo === "sesion") return [copy.requirementsSession];
   if (producto.tipo === "espacio") return [copy.requirementsSpace];
-  if (producto.categoria === "autoconocimiento" || producto.slug === "lectura-2027" || producto.tiradas || producto.regalo) {
+  if (producto.categoria === "autoconocimiento" || producto.categoria === "mapas-de-tarot" || producto.regalo) {
     return [copy.requirementsBirthday, copy.requirementsReading];
   }
   return [producto.formato.includes("PDF") ? copy.requirementsPdf : copy.requirementsReading];
@@ -135,16 +135,16 @@ export default async function ProductoPage({ params }: { params: Promise<Params>
             )}
             {producto.tiradas && (
               <div className="mt-10">
-                <h2 className="text-h3">{copy.tiradas}</h2>
+                <h2 className="text-h3">{producto.tiradasTitulo ?? copy.tiradas}</h2>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                   {producto.tiradas.map((item) => (
                     <li key={item.id} className="rounded-[1.25rem] border border-ciruela/10 bg-white/60 p-5">
                       <p className="font-serif text-[1.35rem] leading-tight">{item.nombre}</p>
                       <p className="mt-2 text-sm text-ink-soft">{item.frase}</p>
                       <p className="mt-3 text-sm text-malva-deep">
-                        {copy.lineaTemporal}: {item.linea}
-                        {item.cartas ? ` · ${item.cartas} cartas` : ""}
+                        {[item.linea && `${copy.lineaTemporal}: ${item.linea}`, item.cartas && `${item.cartas} cartas`].filter(Boolean).join(" · ")}
                       </p>
+                      {item.posiciones && <p className="mt-2 text-sm text-ink-soft">{item.posiciones.join(" · ")}</p>}
                     </li>
                   ))}
                 </ul>

@@ -19,7 +19,7 @@ export const anuncios: Anuncio[] = [
     id: "grupo-meditacion-online",
     type: "Grupo",
     title: "Grupo de meditación online",
-    status: "Clase gratuita el 26 de noviembre",
+    status: "Clases en diciembre y enero",
     modality: "Online",
     text: "Meditamos en grupo desde casa. Solo necesitas un rato y ganas de parar. Mira abajo la agenda de próximas clases.",
     cta: {

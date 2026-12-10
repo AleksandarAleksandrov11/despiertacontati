@@ -27,7 +27,7 @@ export const recorrido: Hito[] = [
   {
     when: "Después",
     title: "Tarot terapéutico y numerología",
-    text: "El tarot terapéutico y la numerología, con la Matriz del Destino y el Código Personal: herramientas para mirarte desde fuera y decidir mejor.",
+    text: "El tarot terapéutico y la numerología, con la Matriz del Destino: herramientas para mirarte desde fuera y decidir mejor.",
     accent: "var(--color-chakra-tercer-ojo)",
   },
   {

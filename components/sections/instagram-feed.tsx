@@ -7,6 +7,8 @@ import { useConsent } from "@/components/layout/consent";
 import { Button } from "@/components/ui/button";
 import { InstagramIcon } from "@/components/ui/icons";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { postitTones, type PostitTone } from "@/lib/postit";
+import { cn } from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -15,6 +17,7 @@ declare global {
 }
 
 const SCRIPT_ID = "instagram-embed";
+const accountTones: PostitTone[] = ["rosa", "dorado"];
 
 function useInstagramEmbeds(enabled: boolean) {
   const ref = useRef<HTMLDivElement>(null);
@@ -56,9 +59,13 @@ export function InstagramFeed() {
   if (instagramPosts.length === 0) {
     return (
       <ul className="grid gap-5 md:grid-cols-2">
-        {copy.accounts.map((account) => (
-          <li key={account.url}>
-            <TiltCard as="article" className="h-full" innerClassName="flex h-full flex-col bg-crema p-8 sm:p-10">
+        {copy.accounts.map((account, index) => (
+          <li key={account.url} className="md:odd:-rotate-1 md:even:rotate-1">
+            <TiltCard
+              as="article"
+              className="h-full"
+              innerClassName={cn("flex h-full flex-col p-8 shadow-[0_18px_40px_-28px_rgba(63,46,58,0.45)] sm:p-10", postitTones[accountTones[index % accountTones.length]!])}
+            >
               <span className="inline-flex size-14 items-center justify-center rounded-full border border-ciruela/15 text-malva-deep">
                 <InstagramIcon size={26} />
               </span>

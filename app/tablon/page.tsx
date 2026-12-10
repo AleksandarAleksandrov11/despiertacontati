@@ -12,10 +12,13 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { AgendaClases } from "@/components/sections/agenda-clases";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { eventJsonLd, getActiveAnuncios } from "@/lib/anuncios";
+import { type PostitTone } from "@/lib/postit";
 import { breadcrumbJsonLd, businessId, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, whatsappHref } from "@/lib/utils";
 
 export const revalidate = 3600;
+
+const anuncioTones: PostitTone[] = ["rosa", "dorado", "lavanda", "salvia"];
 
 export const metadata: Metadata = pageMetadata({
   title: "Grupos de meditación y novedades | Despierta con Tati",
@@ -48,9 +51,9 @@ export default function TablonPage() {
         </h2>
         {anuncios.length > 0 ? (
           <ul className="grid gap-5 md:grid-cols-2">
-            {anuncios.map((anuncio) => (
-              <li key={anuncio.id}>
-                <AnuncioCard anuncio={anuncio} />
+            {anuncios.map((anuncio, index) => (
+              <li key={anuncio.id} className="md:odd:-rotate-1 md:even:rotate-1">
+                <AnuncioCard anuncio={anuncio} tone={anuncioTones[index % anuncioTones.length]} />
               </li>
             ))}
           </ul>

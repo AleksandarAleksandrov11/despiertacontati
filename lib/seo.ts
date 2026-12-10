@@ -126,10 +126,8 @@ export function personJsonLd() {
       "Limpieza energética de casas y espacios",
       "Meditación",
       "Tarot terapéutico",
-      "Crono Tarot",
+      "Mapas de Tarot",
       "Matriz del Destino",
-      "Código Personal",
-      "Tarot numerológico",
     ],
     address: {
       "@type": "PostalAddress",

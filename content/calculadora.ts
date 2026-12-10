@@ -1,9 +1,7 @@
 import type { Faq } from "./faqs";
 
 export const rutasCalculadora = {
-  hub: "/calculadora",
   individual: "/calculadora/matriz-del-destino",
-  codigo: "/calculadora/codigo-personal",
 };
 
 export const meses = [
@@ -21,69 +19,13 @@ export const meses = [
   "diciembre",
 ];
 
-export const calculadoraHub = {
-  eyebrow: "Calculadoras gratuitas",
-  title: "Lo que dice tu fecha de nacimiento.",
-  subtitle: "Calcula gratis tu Matriz del Destino o tu Código Personal y descárgate tu lectura en PDF.",
-  choose: "Elige tu calculadora",
-  opciones: [
-    {
-      id: "individual",
-      tag: "Individual",
-      title: "Tu matriz",
-      text: "Tu energía personal, tu centro, tu talento y tus propósitos.",
-      needs: "Tu fecha de nacimiento",
-      cta: "Calcular mi matriz",
-    },
-    {
-      id: "codigo",
-      tag: "Tarot numerológico",
-      title: "Tu Arcano Personal y Código Personal",
-      text: "Tu carta personal y las cinco cartas de tu Código Personal.",
-      needs: "Tu fecha de nacimiento",
-      cta: "Calcular mi código",
-    },
+export const calculadoraQueEs = {
+  eyebrow: "Qué es",
+  title: "Un mapa de quién eres.",
+  paragraphs: [
+    "La Matriz del Destino es una herramienta de autoconocimiento que traduce tu fecha de nacimiento en las 22 energías de los arcanos mayores, colocadas sobre un octograma.",
+    "Cada posición habla de un área de tu vida: cómo eres, tus talentos, tu bagaje kármico, tu relación con lo material, tu linaje y tus propósitos.",
   ],
-  pasos: {
-    eyebrow: "Cómo funciona",
-    title: "Tres pasos y menos de un minuto.",
-    items: [
-      { title: "Escribe la fecha", text: "Solo necesitas el día, el mes y el año de nacimiento. No hace falta la hora." },
-      { title: "Mira cómo se construye", text: "Tu matriz se dibuja ante ti, energía a energía, o tus cartas aparecen sobre la mesa." },
-      { title: "Descarga tu PDF", text: "Con tu lectura gratuita, para leerla con calma y volver a ella cuando quieras." },
-    ],
-  },
-  queEs: {
-    eyebrow: "Qué es",
-    title: "Un mapa de quién eres.",
-    paragraphs: [
-      "La Matriz del Destino es una herramienta de autoconocimiento que traduce tu fecha de nacimiento en las 22 energías de los arcanos mayores, colocadas sobre un octograma.",
-      "Cada posición habla de un área de tu vida: cómo eres, tus talentos, tu bagaje kármico, tu relación con lo material, tu linaje y tus propósitos.",
-    ],
-  },
-  comparativa: {
-    eyebrow: "Calculadora y análisis",
-    title: "Empieza gratis. Profundiza cuando quieras.",
-    gratis: {
-      title: "Calculadora gratuita",
-      items: [
-        "Tu matriz completa dibujada",
-        "Tu energía personal, tu centro y tu talento",
-        "Tus cuatro propósitos",
-        "Tu PDF con la lectura básica",
-      ],
-    },
-    completa: {
-      title: "Análisis de tu matriz",
-      items: [
-        "Cómo te ven los demás, tu talento y tu esencia",
-        "Tus dificultades materiales y las internas",
-        "Tu trabajo idóneo y tu pareja ideal",
-        "En una sesión en directo de 50 minutos, por Zoom, con vídeo",
-      ],
-      cta: "Ver el análisis",
-    },
-  },
 };
 
 export const calculadoraForm = {
@@ -98,7 +40,7 @@ export const calculadoraForm = {
 };
 
 export const calculadoraIndividual = {
-  eyebrow: "Calculadora individual",
+  eyebrow: "Calculadora gratuita",
   title: "Calcula tu Matriz del Destino.",
   subtitle: "Escribe tu fecha de nacimiento y mira cómo se construye tu matriz, energía a energía.",
   formTitle: "Tu fecha de nacimiento",
@@ -239,9 +181,8 @@ export const calculadoraFaqs: Faq[] = [
 export const calculadoraPromo = {
   eyebrow: "Calculadora gratuita",
   title: "Descubre tu Matriz del Destino.",
-  text: "Escribe tu fecha de nacimiento, mira cómo se construye tu matriz y descárgate gratis tu lectura en PDF. También puedes calcular tu arcano personal y tu Código Personal.",
+  text: "Escribe tu fecha de nacimiento, mira cómo se construye tu matriz y descárgate gratis tu lectura en PDF.",
   individual: "Calcular mi matriz",
-  codigo: "Tu arcano personal y Código Personal",
 };
 
 export const calculadoraPdf = {

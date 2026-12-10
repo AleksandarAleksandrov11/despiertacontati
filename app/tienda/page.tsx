@@ -19,7 +19,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = pageMetadata({
   title: "Tienda: meditaciones y lecturas de tarot online | Despierta con Tati",
   description:
-    "Meditaciones guiadas para descargar, Crono Tarot, lecturas de tarot online, Matriz del Destino, Código Personal y sesiones de tarot en directo con Tati.",
+    "Meditaciones guiadas para descargar, Mapas de Tarot, lecturas de tarot online, Matriz del Destino y sesiones de tarot en directo con Tati.",
   path: "/tienda",
 });
 

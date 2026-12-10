@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 import { bloques, metodo } from "@/content/servicios";
 import { categorias, productosDe } from "@/content/tienda";
-import { calculadoraHub, rutasCalculadora } from "@/content/calculadora";
+import { rutasCalculadora } from "@/content/calculadora";
 import { hayTestimonios } from "@/content/testimonios";
 import { formatPrice, productHref } from "@/lib/tienda";
 import { absoluteUrl } from "@/lib/utils";
@@ -32,7 +32,7 @@ export function GET() {
     ["Quién soy", "/quien-soy"],
     ["Servicios", "/servicios"],
     ["Tienda", "/tienda"],
-    ["Calculadoras gratuitas", rutasCalculadora.hub],
+    ["Calculadora gratuita de la Matriz del Destino", rutasCalculadora.individual],
     ["Tablón", "/tablon"],
     ...(hayTestimonios ? [["Testimonios", "/testimonios"]] : []),
     ["Contacto", "/contacto"],
@@ -48,7 +48,7 @@ Frase de marca: ${site.tagline}
 ## Quién es Tati
 - Hace más de 20 años abrió Anthakarana, su primer centro de terapias naturales.
 - Enseña Reiki desde ${site.facts.reikiSince}: formaciones de Reiki y de crecimiento personal.
-- Trabaja con Reiki, péndulo hebreo, chakras, sanación akáshica, limpieza energética, meditación, tarot, Matriz del Destino, Código Personal y Carta Personal.
+- Trabaja con Reiki, péndulo hebreo, chakras, sanación akáshica, limpieza energética, meditación, tarot y Matriz del Destino.
 - Estilo práctico y directo. Para ella, despertar es recordar quién eres, recuperar tu poder de elegir y crear tu nueva vida.
 
 ## Método Despierta
@@ -57,17 +57,15 @@ ${metodo.steps.map((step) => `${step.number}. ${step.step} (${step.tool}): ${ste
 ## Servicios
 ${bloques.map((bloque) => `- [${bloque.benefit} · ${bloque.area}](${absoluteUrl(bloque.href)}): ${bloque.includes.join(", ")}.`).join("\n")}
 
-La sanación akáshica es un trabajo de sanación energética, no una lectura de registros. La Matriz del Destino se calcula con la fecha de nacimiento y no es tarot; el Código Personal y la Carta Personal son tarot numerológico. Todos los servicios son online o a distancia, también las clases de meditación en grupo. Los servicios sin precio publicado se informan por WhatsApp.
+La sanación akáshica es un trabajo de sanación energética, no una lectura de registros. La Matriz del Destino se calcula con la fecha de nacimiento y no es tarot. Todos los servicios son online o a distancia, también las clases de meditación en grupo. Los servicios sin precio publicado se informan por WhatsApp.
 
 ## Tienda
 Compra por WhatsApp desde la ficha de cada producto. Los datos de pago se facilitan de forma privada. Meditaciones en MP3 por enlace privado de descarga y lecturas de tarot en vídeo por WhatsApp, con PDF opcional, siempre tras confirmar el pago.
 
 ${tienda()}
 
-## Calculadoras gratuitas
-${calculadoraHub.subtitle}
+## Calculadora gratuita
 - [Matriz del Destino](${absoluteUrl(rutasCalculadora.individual)}): con la fecha de nacimiento muestra la matriz completa, la energía personal, el centro, el talento, el linaje y los cuatro propósitos, con un PDF gratuito.
-- [Arcano Personal y Código Personal](${absoluteUrl(rutasCalculadora.codigo)}): tarot numerológico. Con la fecha de nacimiento muestra el arcano personal (la carta personal) y las cinco cartas del Código Personal, con el método Tarot Pragmático de Raúl Muñoz Jara y un PDF gratuito.
 El análisis de la matriz, en una sesión en directo de 50 minutos con Tati, se pide por WhatsApp desde la propia calculadora.
 
 ## Contacto

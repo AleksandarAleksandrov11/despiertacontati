@@ -122,7 +122,7 @@ export function CartaDelDia() {
             <p className="mt-6 max-w-md font-serif text-[clamp(1.35rem,1.15rem+0.8vw,1.8rem)] italic leading-snug text-crema/90 md:max-w-none">{datos.mensaje}</p>
             <p className="mt-6 text-sm text-crema/70">{copy.manana}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:justify-start">
-              <Button href="/tienda#crono-tarot" tone="dark">
+              <Button href="/tienda#mapas-de-tarot" tone="dark">
                 {copy.lectura}
               </Button>
               <Button href={site.social.tarot.url} variant="link" tone="dark" icon={<InstagramIcon size={18} />}>

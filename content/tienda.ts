@@ -2,7 +2,7 @@ import type { Faq } from "./faqs";
 import type { ImageKey } from "./imagenes";
 import { site } from "./site";
 
-export type CategoriaId = "meditaciones" | "crono-tarot" | "lecturas" | "autoconocimiento" | "sesiones" | "terapias" | "espacios";
+export type CategoriaId = "meditaciones" | "mapas-de-tarot" | "lecturas" | "autoconocimiento" | "sesiones" | "terapias" | "espacios";
 
 export type TipoProducto = "meditacion" | "lectura" | "sesion" | "terapia" | "espacio";
 
@@ -16,7 +16,7 @@ export function vigente(ventana?: Ventana, ahora = new Date()) {
   return hoy >= ventana.desde && hoy <= ventana.hasta;
 }
 
-export type Tirada = { id: string; nombre: string; linea: string; frase: string; cartas?: number };
+export type Tirada = { id: string; nombre: string; frase: string; linea?: string; cartas?: number; posiciones?: string[] };
 
 export type Producto = {
   slug: string;
@@ -35,6 +35,7 @@ export type Producto = {
   directo?: { precio: number; duracion: string }[];
   beneficio?: string;
   tiradas?: Tirada[];
+  tiradasTitulo?: string;
   extra?: { nombre: string; precio: number };
   regalo?: { eyebrow: string; title: string; text: string; items: string[]; ventana: Ventana };
   oferta?: string;
@@ -62,25 +63,25 @@ export const categorias: Categoria[] = [
     text: "Dos programas de meditación guiada, de 5 y de 12 semanas, con una meditación en MP3 para cada semana, un cuaderno de reflexión y, de regalo, la guía «Beneficios de la meditación y el mindfulness». Te llegan por enlace privado de descarga tras confirmar el pago.",
   },
   {
-    id: "crono-tarot",
-    nav: "Crono Tarot",
-    eyebrow: "Crono Tarot",
-    title: "Lecturas en el tiempo.",
-    text: "Tu lectura 2027, los mapas de tarot, la lectura del mes y la de la semana. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
+    id: "mapas-de-tarot",
+    nav: "Mapas de Tarot",
+    eyebrow: "Lecturas de Mapas de Tarot",
+    title: "Tu momento, en el tiempo.",
+    text: "La Lectura 2027, de 27 cartas, y los Mapas de Tarot: 22 cartas que entrelazan 7 áreas de tu vida en el tiempo que elijas. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
   },
   {
     id: "lecturas",
     nav: "Lecturas concretas",
     eyebrow: "Lecturas concretas",
     title: "Una pregunta, una lectura.",
-    text: "La pareja, el trabajo, la compatibilidad y el corazón. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
+    text: "Elige tu tirada: la pareja, el trabajo, la compatibilidad o el corazón. En vídeo por WhatsApp o en directo. El PDF es opcional por 4,95 €.",
   },
   {
     id: "autoconocimiento",
-    nav: "Autoconocimiento",
-    eyebrow: "Autoconocimiento",
-    title: "A partir de tu fecha de nacimiento.",
-    text: "Numerología y la energía de los arcanos mayores para conocerte mejor, en sesiones en directo y online.",
+    nav: "La Matriz del Destino",
+    eyebrow: "La Matriz del Destino",
+    title: "Conócete mejor.",
+    text: "Tu Matriz del Destino analizada contigo, en una sesión en directo por Zoom, para descubrir quién eres y elegir con más conciencia. Con el vídeo de la sesión.",
   },
   {
     id: "sesiones",
@@ -111,12 +112,6 @@ const extraPdf = { nombre: "Añade tu lectura en PDF", precio: 4.95 };
 const entregaSesion = "Online. La fecha y la hora se agendan por WhatsApp.";
 const entregaTerapia = "Online, a distancia. La fecha y la hora se agendan por WhatsApp.";
 const entregaPresencial = "Online o presencial. La fecha, la hora y el lugar se agendan por WhatsApp.";
-
-const paraLectura = [
-  "Quieres mirar tu momento con más perspectiva.",
-  "Te viene bien recibir la lectura y verla con calma cuando puedas.",
-  "Buscas un espejo, no que nadie decida por ti.",
-];
 
 export const productos: Producto[] = [
   {
@@ -219,7 +214,7 @@ export const productos: Producto[] = [
   },
   {
     slug: "lectura-2027",
-    categoria: "crono-tarot",
+    categoria: "mapas-de-tarot",
     tipo: "lectura",
     nombre: "Lectura 2027",
     frase: "Tu año en 27 cartas: lo que dejas atrás, lo que llega y la energía que te acompaña.",
@@ -257,13 +252,13 @@ export const productos: Producto[] = [
   },
   {
     slug: "mapas-de-tarot",
-    categoria: "crono-tarot",
+    categoria: "mapas-de-tarot",
     tipo: "lectura",
     nombre: "Mapas de Tarot",
-    frase: "Elige tu tirada y mira tu momento con perspectiva: un año, una estación, un mes o toda tu vida.",
+    frase: "22 cartas que entrelazan 7 áreas de tu vida en el tiempo que elijas: un año, una estación, un mes o una etapa de tu vida.",
     beneficio: "Mirar tu momento con perspectiva, para entenderte mejor y elegir con más conciencia.",
     descripcion:
-      "Elige la tirada que necesitas y recorre tu momento con calma. Todos los mapas pasan por las mismas siete áreas de tu vida y se cierran con una carta consejo: lo único que cambia es la línea del tiempo, que puede ser un año, una estación, un mes o toda tu vida.",
+      "Elige la tirada que necesitas y recorre tu momento con calma. Son 22 cartas que entrelazan siete áreas de tu vida en el tiempo seleccionado y se cierran con una carta consejo: lo único que cambia es la línea del tiempo, que puede ser un año, una estación, un mes o una etapa de tu vida.",
     incluye: [
       { titulo: "Energía personal" },
       { titulo: "A favor" },
@@ -276,15 +271,15 @@ export const productos: Producto[] = [
       { titulo: "Carta consejo" },
     ],
     tiradas: [
-      { id: "cumpleanos", nombre: "Mapa de cumpleaños (anual)", linea: "12 meses", frase: "Tu nuevo año personal." },
-      { id: "estacional", nombre: "Mapa estacional", linea: "Los meses de la estación", frase: "La energía de una estación: primavera, verano, otoño o invierno." },
+      { id: "cumpleanos", nombre: "Mapa de cumpleaños (anual)", linea: "12 meses", frase: "Tu nuevo año personal.", cartas: 22 },
+      { id: "estacional", nombre: "Mapa estacional", linea: "Los meses de la estación", frase: "La energía de una estación: primavera, verano, otoño o invierno.", cartas: 22 },
       { id: "mensual", nombre: "Mapa del mes", linea: "El mes en cuestión", frase: "Un mes concreto en profundidad, con sus temas y sus retos.", cartas: 22 },
-      { id: "vida", nombre: "Mapa de vida", linea: "Pasado, presente y futuro", frase: "Una visión de conjunto de tu momento vital.", cartas: 22 },
+      { id: "vida", nombre: "Mapa de vida", linea: "Pasado, presente y futuro", frase: "Una visión de conjunto de una etapa de tu vida.", cartas: 22 },
     ],
-    formato: "Vídeo",
+    formato: "Vídeo, 22 cartas",
     entrega: entregaLectura,
     paraQuien: [
-      "Quieres mirar tu año, una estación, un mes o tu vida con perspectiva.",
+      "Quieres mirar tu año, una estación, un mes o una etapa de tu vida con perspectiva.",
       "Te ayuda ver tu momento ordenado por áreas.",
       "Buscas un espejo para elegir tú, no que nadie decida por ti.",
     ],
@@ -295,174 +290,58 @@ export const productos: Producto[] = [
     imagen: "tarotFlores",
   },
   {
-    slug: "lectura-mensual",
-    categoria: "crono-tarot",
-    tipo: "lectura",
-    nombre: "Lectura mensual",
-    frase:
-      "Lectura de 16 cartas de un mes concreto para identificar los temas más relevantes y afrontar las próximas semanas con más conciencia.",
-    descripcion:
-      "Una lectura de 16 cartas de un mes concreto para identificar los temas más relevantes, comprender los desafíos y afrontar las próximas semanas con mayor conciencia.",
-    incluye: [
-      { titulo: "Consultante" },
-      { titulo: "Pasado" },
-      { titulo: "Presente" },
-      { titulo: "Primera quincena" },
-      { titulo: "Segunda quincena" },
-      { titulo: "A favor" },
-      { titulo: "Reto" },
-      { titulo: "Amor" },
-      { titulo: "Trabajo" },
-      { titulo: "Dinero" },
-      { titulo: "Consejo" },
-    ],
-    formato: "Vídeo, 16 cartas",
-    entrega: entregaLectura,
-    paraQuien: paraLectura,
-    precio: 12,
-    directo: [{ precio: 27, duracion: "30 minutos" }],
-    extra: extraPdf,
-    destacado: false,
-    imagen: "tarotLuna",
-  },
-  {
-    slug: "lectura-semanal",
-    categoria: "crono-tarot",
-    tipo: "lectura",
-    nombre: "Lectura semanal",
-    frase: "Lectura de 5 cartas para empezar la semana con claridad y saber qué tener en cuenta.",
-    descripcion:
-      "Una lectura de 5 cartas para empezar la semana con claridad: saber qué energía te acompaña, qué tienes a favor y qué retos pueden aparecer, y quedarte con un consejo para afrontarla con más conciencia.",
-    incluye: [
-      { titulo: "Energía del consultante" },
-      { titulo: "A favor" },
-      { titulo: "Retos" },
-      { titulo: "Lo más destacado" },
-      { titulo: "Consejo" },
-    ],
-    formato: "Vídeo, 5 cartas",
-    entrega: entregaLectura,
-    paraQuien: paraLectura,
-    precio: 8,
-    directo: [{ precio: 27, duracion: "30 minutos" }],
-    extra: extraPdf,
-    destacado: false,
-    imagen: "agendaFlores",
-  },
-  {
-    slug: "lectura-de-la-pareja",
+    slug: "lecturas-concretas",
     categoria: "lecturas",
     tipo: "lectura",
-    nombre: "Lectura de la Pareja",
-    frase: "La dinámica de una relación: puntos de conexión, diferencias y aprendizajes compartidos.",
+    nombre: "Lecturas concretas",
+    frase: "Una pregunta, una tirada: tu pareja, tu trabajo, un vínculo o tu corazón, con claridad y sin juicio.",
+    beneficio: "Entender mejor lo que sientes y lo que necesitas, para elegir con más conciencia.",
     descripcion:
-      "Explora la dinámica de una relación, sus puntos de conexión, sus diferencias y los aprendizajes que podéis compartir.",
-    incluye: [{ titulo: "Lectura de la relación con tarot" }, { titulo: "Vídeo con la lectura" }],
+      "Una lectura de tarot centrada en una pregunta concreta. Elige la tirada que necesitas: la pareja, el trabajo, la compatibilidad o el corazón. Cada una tiene sus cartas y sus posiciones, y te llega en vídeo o en directo.",
+    incluye: [{ titulo: "La tirada que elijas" }, { titulo: "Vídeo con tu lectura" }],
+    tiradasTitulo: "Elige tu lectura",
+    tiradas: [
+      {
+        id: "pareja",
+        nombre: "Lectura de la Pareja",
+        frase: "Entender cómo vive cada persona la relación y qué es lo que las une y lo que las separa.",
+        cartas: 10,
+        posiciones: ["Cómo está cada persona", "Lo que os une", "Lo que os separa", "Qué siente, piensa y cómo va a actuar cada persona"],
+      },
+      {
+        id: "trabajo",
+        nombre: "Lectura del Trabajo",
+        frase: "Ver tu situación profesional con claridad: tus fortalezas, los obstáculos y hacia dónde puedes crecer.",
+        cartas: 12,
+        posiciones: ["Tu energía", "Pasado", "Presente", "Futuro inmediato", "Futuro lejano", "A favor", "En contra", "Consejo"],
+      },
+      {
+        id: "compatibilidad",
+        nombre: "Lectura de Compatibilidad",
+        frase: "Comprender mejor un vínculo: en qué conectáis y qué retos os esperan.",
+        cartas: 12,
+        posiciones: ["Pasado", "Presente", "Futuro"],
+      },
+      {
+        id: "corazon",
+        nombre: "Lectura del Corazón",
+        frase: "Entender cómo amas y cómo te relacionas, para cuidarte y elegir con más conciencia.",
+        cartas: 8,
+        posiciones: ["Tu energía", "Cómo te enamoras", "Cómo seduces", "Qué debes pulir", "Qué debes potenciar", "Evolución"],
+      },
+    ],
     formato: "Vídeo",
     entrega: entregaLectura,
     paraQuien: [
-      "Quieres entender mejor cómo funciona tu relación.",
-      "Buscas ver lo que os une y lo que os separa con calma.",
-      "Te apetece una mirada desde fuera antes de dar un paso.",
-    ],
-    precio: 12,
-    directo: [{ precio: 27, duracion: "30 minutos" }],
-    extra: extraPdf,
-    destacado: false,
-    imagen: "tarotEnamorados",
-  },
-  {
-    slug: "lectura-del-trabajo",
-    categoria: "lecturas",
-    tipo: "lectura",
-    nombre: "Lectura del Trabajo",
-    frase: "Tu situación profesional, tus fortalezas, los obstáculos y las posibilidades de crecimiento.",
-    descripcion:
-      "Analiza tu situación profesional, tus fortalezas, los obstáculos y las posibilidades de crecimiento para afrontar tu camino laboral con mayor claridad.",
-    incluye: [{ titulo: "Lectura profesional con tarot" }, { titulo: "Vídeo con la lectura" }],
-    formato: "Vídeo",
-    entrega: entregaLectura,
-    paraQuien: [
-      "Te sientes bloqueada en el trabajo.",
-      "Estás pensando en un cambio profesional.",
-      "Quieres ver tus fortalezas con más claridad.",
-    ],
-    precio: 12,
-    directo: [{ precio: 27, duracion: "30 minutos" }],
-    extra: extraPdf,
-    destacado: false,
-    imagen: "tarotAsOros",
-  },
-  {
-    slug: "lectura-de-compatibilidad",
-    categoria: "lecturas",
-    tipo: "lectura",
-    nombre: "Lectura de Compatibilidad",
-    frase: "Afinidades, diferencias, fortalezas y retos de una relación para comprender mejor vuestro vínculo.",
-    descripcion:
-      "Descubre las afinidades, diferencias, fortalezas y retos de una relación para comprender mejor vuestro vínculo.",
-    incluye: [{ titulo: "Lectura de compatibilidad con tarot" }, { titulo: "Vídeo con la lectura" }],
-    formato: "Vídeo",
-    entrega: entregaLectura,
-    paraQuien: [
-      "Quieres comprender mejor un vínculo importante para ti.",
-      "Te interesa ver en qué os parecéis y en qué no.",
-      "Buscas claves para cuidar la relación.",
-    ],
-    precio: 12,
-    directo: [{ precio: 27, duracion: "30 minutos" }],
-    extra: extraPdf,
-    destacado: false,
-    imagen: "cartasDoradas",
-  },
-  {
-    slug: "lectura-del-corazon",
-    categoria: "lecturas",
-    tipo: "lectura",
-    nombre: "Lectura del Corazón",
-    frase: "Tus necesidades afectivas, tus emociones y los patrones que influyen en tu manera de amar y relacionarte.",
-    descripcion:
-      "Una lectura centrada en tus necesidades afectivas, tus emociones y los patrones que influyen en tu manera de amar y relacionarte.",
-    incluye: [{ titulo: "Lectura afectiva con tarot" }, { titulo: "Vídeo con la lectura" }],
-    formato: "Vídeo",
-    entrega: entregaLectura,
-    paraQuien: [
-      "Sientes que repites patrones en tus relaciones.",
-      "Quieres entender mejor lo que necesitas.",
-      "Te apetece mirarte con cariño y sin juicio.",
+      "Tienes una pregunta concreta sobre tu pareja, tu trabajo o un vínculo.",
+      "Quieres ver con calma lo que sientes y lo que necesitas.",
+      "Buscas una mirada desde fuera antes de dar un paso.",
     ],
     precio: 12,
     directo: [{ precio: 27, duracion: "30 minutos" }],
     extra: extraPdf,
     destacado: false,
     imagen: "tarotCuarzoRosa",
-  },
-  {
-    slug: "tu-codigo-personal",
-    categoria: "autoconocimiento",
-    tipo: "sesion",
-    nombre: "Tu Código Personal",
-    frase: "Tarot numerológico basado en tu fecha de nacimiento.",
-    descripcion:
-      "Una lectura personalizada de tarot numerológico basada en tu fecha de nacimiento, con cinco claves para profundizar en tu autoconocimiento.",
-    incluye: [
-      { titulo: "Quién eres" },
-      { titulo: "Cómo te relacionas" },
-      { titulo: "Qué necesitas materializar" },
-      { titulo: "Tu potencial" },
-      { titulo: "Qué necesitas integrar" },
-    ],
-    formato: "Sesión en directo de 30 minutos",
-    entrega: entregaSesion,
-    paraQuien: [
-      "Te apetece conocerte mejor desde otro punto de vista.",
-      "Quieres poner nombre a tus talentos y a tus retos.",
-      "Te atrae la numerología y quieres probarla con cartas.",
-    ],
-    precio: 27,
-    destacado: true,
-    imagen: "tarotErmitano",
-    calculadora: "/calculadora/codigo-personal",
   },
   {
     slug: "analisis-matriz-del-destino",
@@ -543,7 +422,7 @@ export const productos: Producto[] = [
     descripcion: "Acompañamiento energético orientado a la relajación, la calma y el bienestar interior.",
     incluye: [{ titulo: "Sesión de Reiki con péndulo hebreo" }],
     formato: "Online o presencial",
-    entrega: entregaPresencial,
+    entrega: "Online o presencial. Lo acordamos por WhatsApp; si es a distancia, no siempre hace falta coincidir a una hora concreta.",
     paraQuien: [],
     precio: 27,
     destacado: false,
@@ -621,7 +500,7 @@ export const productos: Producto[] = [
   },
 ];
 
-export const inicioPreview = ["lectura-2027", "transforma-tu-bienestar", "tu-codigo-personal"];
+export const inicioPreview = ["lectura-2027", "transforma-tu-bienestar", "analisis-matriz-del-destino"];
 
 export const tiendaPage = {
   eyebrow: "Tienda",
@@ -703,11 +582,6 @@ export const fichaProducto = {
       title: "¿Aún no conoces tu matriz?",
       text: "Calcúlala gratis, mira cómo se construye y descarga tu lectura básica en PDF.",
       cta: "Calcular mi matriz",
-    },
-    "/calculadora/codigo-personal": {
-      title: "¿Aún no conoces tus cartas?",
-      text: "Calcula gratis tu Código Personal, mira tus cinco cartas y descarga tu PDF.",
-      cta: "Calcular mi Código Personal",
     },
   } as Record<string, { title: string; text: string; cta: string }>,
 };

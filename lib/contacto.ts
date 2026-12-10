@@ -7,7 +7,7 @@ export type OpcionContacto = { value: string; label: string; detalle?: string };
 
 const categoriasDe: Partial<Record<ContactTopic, CategoriaId[]>> = {
   meditacion: ["meditaciones"],
-  tarot: ["crono-tarot", "lecturas", "sesiones"],
+  tarot: ["mapas-de-tarot", "lecturas", "sesiones"],
   autoconocimiento: ["autoconocimiento"],
   reiki: ["terapias"],
   limpieza: ["espacios"],

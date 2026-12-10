@@ -18,13 +18,7 @@ import tatiSonrisa from "@/public/images/tati-sonrisa.webp";
 import mujerLuzDorada from "@/public/images/mujer-luz-dorada-manos.webp";
 import chakrasPiedras from "@/public/images/piedras-colores-chakras.webp";
 import libroAlma from "@/public/images/libro-del-alma-luz.webp";
-import tarotLuna from "@/public/images/tarot-carta-luna.webp";
-import agendaFlores from "@/public/images/agenda-flores.webp";
-import tarotEnamorados from "@/public/images/tarot-enamorados-vela.webp";
-import tarotAsOros from "@/public/images/tarot-as-de-oros.webp";
-import cartasDoradas from "@/public/images/tarot-cartas-doradas.webp";
 import tarotCuarzoRosa from "@/public/images/tarot-cuarzo-rosa.webp";
-import tarotErmitano from "@/public/images/tarot-ermitano-luces.webp";
 import losDosProgramas from "@/public/images/los-dos-programas.webp";
 import matrizAnalisis from "@/public/images/matriz-del-destino-analisis.webp";
 import lectura2027 from "@/public/images/lectura-2027-cartas.webp";
@@ -130,40 +124,10 @@ export const imagenes = {
     alt: "Manos sosteniendo un libro abierto del que brota una luz dorada de pequeñas luces, como un libro del alma",
     position: "50% 50%",
   },
-  tarotLuna: {
-    src: tarotLuna,
-    alt: "Carta de La Luna del tarot sobre fondo blanco",
-    position: "50% 50%",
-  },
-  agendaFlores: {
-    src: agendaFlores,
-    alt: "Agenda abierta con un bolígrafo y ramitas de paniculata rosa sobre fondo blanco",
-    position: "60% 50%",
-  },
-  tarotEnamorados: {
-    src: tarotEnamorados,
-    alt: "Carta de El Enamorado entre otras cartas del tarot sobre una mesa de madera, junto a una vela encendida",
-    position: "50% 50%",
-  },
-  tarotAsOros: {
-    src: tarotAsOros,
-    alt: "Carta del As de Oros sobre la baraja del tarot y un paño de lino claro",
-    position: "60% 50%",
-  },
-  cartasDoradas: {
-    src: cartasDoradas,
-    alt: "Dos cartas del tarot con detalles dorados colocadas una junto a otra sobre una superficie clara",
-    position: "42% 60%",
-  },
   tarotCuarzoRosa: {
     src: tarotCuarzoRosa,
     alt: "Cartas de tarot en tonos pastel abiertas en abanico junto a un corazón de cuarzo rosa",
     position: "50% 10%",
-  },
-  tarotErmitano: {
-    src: tarotErmitano,
-    alt: "Carta de El Ermitaño sobre una tela morada rodeada de pequeñas luces",
-    position: "50% 50%",
   },
   losDosProgramas: {
     src: losDosProgramas,

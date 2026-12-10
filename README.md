@@ -33,10 +33,10 @@ Los productos y precios están en `content/tienda.ts`. Cada producto con precio 
 
 ## Calculadora de la Matriz del Destino
 
-- Páginas: `/calculadora` (elección), `/calculadora/matriz-del-destino` (individual) y `/calculadora/compatibilidad-de-pareja` (pareja). Las fechas y los nombres viajan en la URL (`?fecha=1985-03-15&nombre=Laura`, o `fecha1`, `fecha2`, `nombre1` y `nombre2` en pareja), así que cada resultado se puede compartir.
+- Página: `/calculadora/matriz-del-destino` (`/calculadora` redirige a ella). Las fechas y los nombres viajan en la URL (`?fecha=1985-03-15&nombre=Laura`), así que cada resultado se puede compartir.
 - El cálculo está en `lib/matriz.ts` (método de los 22 arcanos) y la posición de cada punto del octograma en `lib/matriz-geometria.ts`, que usan tanto la animación como el PDF.
 - El PDF gratuito se genera al vuelo en `/api/matriz/pdf` con React PDF (`lib/pdf`). No se guarda nada: cada descarga se calcula con los datos de la URL.
-- La compra de la lectura completa usa la misma caja de compra que la tienda, con la fecha y el nombre ya escritos en el mensaje de WhatsApp. La lectura de pareja no tiene precio publicado y abre WhatsApp para pedir información; al ponerle precio en `content/tienda.ts` pasa a tener ficha propia.
+- La compra del análisis usa la misma caja de compra que la tienda, con la fecha y el nombre ya escritos en el mensaje de WhatsApp.
 - Textos: `content/calculadora.ts` (páginas, formularios, PDF y mensajes) y `content/arcanos.ts` (los 22 arcanos).
 
 ## Formulario de contacto

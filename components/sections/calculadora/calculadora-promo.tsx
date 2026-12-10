@@ -1,5 +1,4 @@
-import { calculadoraPromo, rutasCalculadora } from "@/content/calculadora";
-import { Button } from "@/components/ui/button";
+import { calculadoraPromo } from "@/content/calculadora";
 import { calcularMatriz } from "@/lib/matriz";
 import { cn } from "@/lib/utils";
 import { CalculadoraMini } from "./calculadora-mini";
@@ -26,11 +25,6 @@ export function CalculadoraPromo({ tone = "dark", id = "calculadora" }: { tone?:
           <p className={cn("mt-5 max-w-xl text-lead", dark ? "text-crema/80" : "text-ink-soft")}>{copy.text}</p>
           <div className="mt-8 max-w-lg">
             <CalculadoraMini idPrefix={`${id}-fecha`} />
-          </div>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
-            <Button href={rutasCalculadora.codigo} variant="link" tone={dark ? "dark" : "light"}>
-              {copy.codigo}
-            </Button>
           </div>
         </div>
         <div className="lg:col-span-6">

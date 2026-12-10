@@ -278,7 +278,7 @@ export function ContactForm() {
                         <OptionCard
                           key={option.id}
                           label={option.nombre}
-                          detail={option.linea}
+                          detail={option.linea ?? (option.cartas ? `${option.cartas} cartas` : undefined)}
                           selected={values.tirada === option.id}
                           onSelect={() => setValue("tirada", values.tirada === option.id ? undefined : option.id)}
                         />

@@ -24,7 +24,7 @@ export const bloques: Bloque[] = [
     accent: "var(--color-chakra-corazon)",
     image: "mujerLuzDorada",
     summary: "Para bajar revoluciones, soltar tensiones y dedicarte un tiempo solo para ti.",
-    includes: ["Reiki + péndulo hebreo", "Péndulo hebreo", "Análisis de chakras", "Sanación akáshica"],
+    includes: ["Reiki", "Péndulo hebreo", "Análisis de chakras", "Sanación akáshica"],
     modality: ["Online", "A distancia"],
     more: "Ver terapias energéticas",
   },
@@ -63,22 +63,22 @@ export const bloques: Bloque[] = [
     accent: "var(--color-chakra-sacro)",
     image: "tarotFlores",
     summary: "Un espejo para ver tu situación desde fuera y elegir tú, con más información y menos miedo.",
-    includes: ["Crono Tarot", "Lecturas concretas", "Sesiones de tarot en directo", "Tu carta del día"],
+    includes: ["Mapas de Tarot", "Lecturas concretas", "Sesiones de tarot en directo", "Tu carta del día"],
     modality: ["Lecturas en vídeo", "Sesiones online"],
     more: "Ver tarot",
   },
   {
-    slug: "autoconocimiento",
-    href: "/servicios/autoconocimiento",
+    slug: "matriz-del-destino",
+    href: "/servicios/matriz-del-destino",
     number: "05",
-    benefit: "Autoconocimiento",
-    area: "Numerología y arcanos mayores",
+    benefit: "Conocerte mejor",
+    area: "La Matriz del Destino",
     accent: "var(--color-chakra-corona)",
     image: "libretaEscribir",
-    summary: "Herramientas que parten de tu fecha de nacimiento para conocerte mejor y usar tu poder personal.",
-    includes: ["Matriz del Destino", "Tu Código Personal", "Carta Personal"],
-    modality: ["A partir de tu fecha de nacimiento", "Sesiones en directo"],
-    more: "Ver autoconocimiento",
+    summary: "Tu fecha de nacimiento dice mucho de ti. Conócete mejor y descubre quién eres, para elegir con más conciencia.",
+    includes: ["Calculadora gratuita", "Análisis en directo de 50 minutos", "Vídeo de la sesión"],
+    modality: ["A partir de tu fecha de nacimiento", "Sesión en directo, por Zoom"],
+    more: "Ver la Matriz del Destino",
   },
 ];
 
@@ -125,8 +125,8 @@ export type Formato = {
 export const formatos: Formato[] = [
   {
     title: "Lectura en diferido",
-    text: "Crono Tarot y lecturas concretas en vídeo por WhatsApp, con PDF opcional, y la Matriz del Destino en PDF.",
-    cta: { label: "Ver lecturas", href: "/tienda#crono-tarot" },
+    text: "Mapas de Tarot y lecturas concretas en vídeo por WhatsApp, con PDF opcional.",
+    cta: { label: "Ver lecturas", href: "/tienda#mapas-de-tarot" },
   },
   {
     title: "Meditación grabada",
@@ -171,10 +171,10 @@ export const destacados = [
     cta: "Conoce la limpieza",
   },
   {
-    title: "Crono Tarot",
-    text: "Tu lectura 2027, mapas de tarot por año, estación, mes o vida, y lecturas del mes y de la semana.",
+    title: "Mapas de Tarot",
+    text: "Tu Lectura 2027 y mapas de 22 cartas por año, estación, mes o etapa de tu vida.",
     image: "tarotBaraja" as ImageKey,
-    href: "/tienda#crono-tarot",
+    href: "/tienda#mapas-de-tarot",
     cta: "Ver lecturas",
   },
 ];
@@ -192,7 +192,7 @@ export const reikiPage = {
   subtitle: "Primero, bajar revoluciones.",
   image: "mujerLuzDorada" as ImageKey,
   queEs: {
-    image: "ventanaLuz" as ImageKey,
+    image: "mujerCampoTrigo" as ImageKey,
     title: "Qué es el Reiki",
     text: "El Reiki es una terapia natural de imposición de manos. Un acompañamiento energético orientado a la relajación, la calma y el bienestar interior, para cuando el estrés o la ansiedad no te dejan parar.",
   },
@@ -206,7 +206,6 @@ export const reikiPage = {
       "Una sensación de calma y de equilibrio que te acompaña después.",
     ],
     modalidad: "Modalidad: online y presencial.",
-    online: "Online funciona igual: tú en casa, tumbada y tranquila, y yo te envío el Reiki a distancia.",
   },
   terapiasHeading: {
     eyebrow: "Terapias",
@@ -217,10 +216,10 @@ export const reikiPage = {
   ctaWhatsapp: "Hola, Tati. Me gustaría información sobre el Reiki y las terapias energéticas.",
   terapias: [
     {
-      title: "Reiki + péndulo hebreo",
-      text: "Mi sesión de Reiki, con el péndulo hebreo. Acompañamiento energético orientado a la relajación, la calma y el bienestar interior: un espacio para desconectar, soltar tensiones y dedicarte tiempo.",
+      title: "Reiki",
+      text: "Mi sesión de Reiki. Acompañamiento energético orientado a la relajación, la calma y el bienestar interior: un espacio para desconectar, soltar tensiones y dedicarte tiempo.",
       image: "relajacionSillon",
-      whatsapp: "Hola, Tati. Me gustaría información sobre la sesión de Reiki con péndulo hebreo.",
+      whatsapp: "Hola, Tati. Me gustaría información sobre la sesión de Reiki.",
     },
     {
       title: "Péndulo hebreo",
@@ -311,6 +310,17 @@ export const meditacionPage = {
   title: "Meditación online",
   subtitle: "Medita en lo cotidiano.",
   image: "relajacionSillon" as ImageKey,
+  beneficios: {
+    eyebrow: "Por qué meditar",
+    title: "Un rato al día, solo para ti.",
+    text: "No hace falta hacerlo perfecto ni tener experiencia. Basta con parar un momento y volver a ti.",
+    items: [
+      { title: "Calma", text: "Bajas el ruido de la cabeza y el cuerpo se afloja." },
+      { title: "Claridad", text: "Ves con más perspectiva lo que sientes y lo que te rodea." },
+      { title: "Presencia", text: "Vuelves al momento, a lo que haces y a lo que sientes ahora." },
+      { title: "Conciencia", text: "Eliges cómo responder, en lugar de reaccionar en automático." },
+    ],
+  },
   filosofia: {
     image: "tazaVapor" as ImageKey,
     title: "No necesitas cojín, silencio perfecto ni el mejor outfit.",
@@ -335,6 +345,7 @@ export const meditacionPage = {
     href: "/tienda/los-dos-programas",
   },
   grabadas: {
+    image: "meditacionAuriculares" as ImageKey,
     eyebrow: "Meditaciones grabadas",
     title: "Medita con Tati.",
     text: "Dos programas de meditación guiada, de 5 y 12 semanas, en MP3 para escuchar a tu ritmo. Con cada uno, cuaderno de reflexión y la guía «Beneficios de la meditación y el mindfulness» de regalo. Los encuentras en la tienda.",
@@ -343,7 +354,7 @@ export const meditacionPage = {
   grupales: {
     eyebrow: "Clases grupales",
     title: "Meditar en compañía.",
-    text: "Empezamos el 26 de noviembre con una clase gratuita, online y en directo. Mira la agenda y apúntate.",
+    text: "Clases de meditación en grupo, online y en directo. Mira la agenda y apúntate.",
     image: "claseOnline" as ImageKey,
     cta: "Quiero plaza",
     ctaWhatsapp: "Hola, Tati. Quiero plaza en las clases de meditación online. ¿Me cuentas cómo me apunto?",
@@ -390,13 +401,13 @@ export const tarotPage = {
     note: "Las lecturas son en diferido: te llegan en vídeo por WhatsApp, y puedes añadir el PDF por 4,95 €.",
     items: [
       {
-        title: "Crono Tarot",
-        text: "Tu lectura 2027, mapas de tarot por año, estación, mes o vida, y lecturas del mes y de la semana.",
-        href: "/tienda#crono-tarot",
+        title: "Mapas de Tarot",
+        text: "Tu Lectura 2027 y mapas de 22 cartas por año, estación, mes o etapa de tu vida.",
+        href: "/tienda#mapas-de-tarot",
       },
       {
         title: "Lecturas concretas",
-        text: "La pareja, el trabajo, la compatibilidad y el corazón.",
+        text: "Elige tu tirada: la pareja, el trabajo, la compatibilidad o el corazón.",
         href: "/tienda#lecturas",
       },
       {
@@ -464,37 +475,32 @@ export const tarotPage = {
   ctaWhatsapp: "Hola, Tati. Tengo una duda sobre las lecturas de tarot.",
 };
 
-export const autoconocimientoPage = {
-  eyebrow: "Autoconocimiento",
-  title: "Autoconocimiento: Matriz del Destino, Código Personal y Carta Personal",
-  subtitle: "Todo empieza por tu fecha de nacimiento.",
+export const matrizPage = {
+  eyebrow: "La Matriz del Destino",
+  title: "La Matriz del Destino",
+  subtitle: "Conócete mejor y descubre quién eres, para elegir con más conciencia.",
   image: "libretaEscribir" as ImageKey,
-  shopCta: "Ver en la tienda",
+  shopCta: "Ver el análisis",
   queSon: {
-    title: "Qué son",
-    text: "Son herramientas de autoconocimiento a partir de tu fecha de nacimiento, basadas en la numerología y en la energía de los arcanos mayores.",
-    diferencias: [
-      {
-        title: "Matriz del Destino",
-        text: "Se calcula con tu fecha de nacimiento y la energía de los 22 arcanos mayores. No es tarot: cada posición habla de un área de tu vida.",
-      },
-      { title: "Código Personal y Carta Personal", text: "Tarot numerológico: tus cartas salen de tu fecha de nacimiento." },
+    title: "Qué es",
+    text: "Una herramienta de autoconocimiento que parte de tu fecha de nacimiento y de la energía de los 22 arcanos mayores. No es tarot: cada posición de tu matriz habla de un área de tu vida.",
+    beneficios: [
+      { title: "Conocerte mejor", text: "Ves tus talentos, tus dificultades y lo que te mueve por dentro." },
+      { title: "Descubrir quién eres", text: "Reconoces tu esencia y cómo te ven los demás." },
+      { title: "Elegir con más conciencia", text: "Decides desde lo que de verdad eres, con más claridad." },
     ],
   },
-  herramientasHeading: { eyebrow: "Herramientas", title: "Elige por dónde empezar." },
-  herramientas: ["analisis-matriz-del-destino", "tu-codigo-personal"],
-  carta: {
-    image: "tarotFlores" as ImageKey,
-    tag: "Tarot numerológico",
-    title: "Carta Personal",
-    text: "Lectura de autoconocimiento con cartas a partir de tu fecha de nacimiento.",
-    whatsapp: "Hola, Tati. Me gustaría información sobre la Carta Personal.",
+  analisis: {
+    eyebrow: "El análisis",
+    title: "Tu matriz, analizada contigo en directo.",
+    text: "Una sesión de 50 minutos, por Zoom, en la que interpreto tu matriz contigo. Después te envío el vídeo para que puedas volver a verla cuando quieras.",
+    posiciones: "Posiciones incluidas",
   },
   cta: {
     title: "¿Empezamos por ti?",
-    text: "Elige tu lectura en la tienda o escríbeme y te cuento cuál encaja mejor contigo.",
+    text: "Calcula tu matriz gratis o pide tu análisis en directo. Si dudas, escríbeme.",
   },
-  ctaWhatsapp: "Hola, Tati. Me gustaría información sobre la Matriz del Destino y el Código Personal.",
+  ctaWhatsapp: "Hola, Tati. Me gustaría información sobre la Matriz del Destino.",
 };
 
 export const serviciosPage = {

@@ -12,7 +12,7 @@ export const agendaClases: {
 } = {
   eyebrow: "Agenda",
   title: "Próximas clases de meditación.",
-  text: "Meditación en grupo, online y en directo. La del 26 de noviembre es gratuita. Para apuntarte, escríbeme.",
+  text: "Meditación en grupo, online y en directo. Para apuntarte, escríbeme.",
   cta: "Quiero plaza",
   whatsapp: "Hola, Tati. Quiero plaza en las clases de meditación online. ¿Me cuentas cómo me apunto?",
   meses: [

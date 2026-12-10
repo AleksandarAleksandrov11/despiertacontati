@@ -2,7 +2,8 @@ import type { Anuncio } from "@/content/anuncios";
 import { Button } from "@/components/ui/button";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { formatAnuncioDate } from "@/lib/anuncios";
-import { whatsappHref } from "@/lib/utils";
+import { postitTones, type PostitTone } from "@/lib/postit";
+import { cn, whatsappHref } from "@/lib/utils";
 
 const accents: Record<Anuncio["type"], string> = {
   Grupo: "var(--color-chakra-tercer-ojo)",
@@ -10,12 +11,12 @@ const accents: Record<Anuncio["type"], string> = {
   Novedad: "var(--color-chakra-sacro)",
 };
 
-export function AnuncioCard({ anuncio, headingLevel = "h3" }: { anuncio: Anuncio; headingLevel?: "h2" | "h3" }) {
+export function AnuncioCard({ anuncio, tone = "rosa", headingLevel = "h3" }: { anuncio: Anuncio; tone?: PostitTone; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   const href = anuncio.cta.kind === "whatsapp" ? whatsappHref(anuncio.cta.message) : anuncio.cta.href;
 
   return (
-    <TiltCard as="article" className="h-full" innerClassName="flex h-full flex-col p-7 sm:p-8">
+    <TiltCard as="article" className="h-full" innerClassName={cn("flex h-full flex-col p-7 shadow-[0_18px_40px_-28px_rgba(63,46,58,0.45)] sm:p-8", postitTones[tone])}>
       <div className="flex items-center justify-between gap-4">
         <p className="eyebrow flex items-center gap-2.5">
           <span aria-hidden className="size-2 rounded-full" style={{ backgroundColor: accents[anuncio.type] }} />

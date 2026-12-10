@@ -99,18 +99,13 @@ export const serviceNav = [
   { label: "Limpieza energética", href: "/servicios/limpieza-energetica", description: "Armonía en tu hogar" },
   { label: "Meditación", href: "/servicios/meditacion", description: "Claridad en lo cotidiano" },
   { label: "Tarot terapéutico", href: "/servicios/tarot-terapeutico", description: "Decisiones con claridad" },
-  { label: "Autoconocimiento", href: "/servicios/autoconocimiento", description: "Matriz del Destino y Código Personal" },
-];
-
-export const calculadorasNav = [
-  { label: "Matriz del Destino", href: "/calculadora/matriz-del-destino", description: "Tu matriz" },
-  { label: "Arcano y Código Personal", href: "/calculadora/codigo-personal", description: "Tu arcano personal y tu Código Personal" },
+  { label: "La Matriz del Destino", href: "/servicios/matriz-del-destino", description: "Conócete mejor" },
 ];
 
 export const mainNav: NavItem[] = [
   { label: "Inicio", href: "/" },
   { label: "Quién soy", href: "/quien-soy" },
-  { label: "Calculadoras", href: "/calculadora", children: calculadorasNav },
+  { label: "Calcula tu matriz", href: "/calculadora/matriz-del-destino" },
   { label: "Servicios", href: "/servicios", children: serviceNav },
   { label: "Tienda", href: "/tienda" },
   { label: "Tablón", href: "/tablon" },
@@ -128,10 +123,9 @@ export const legalNav = [
 export const keywordsMarquee = [
   { label: "Reiki", color: "var(--color-chakra-raiz)" },
   { label: "Meditación", color: "var(--color-chakra-sacro)" },
-  { label: "Crono Tarot", color: "var(--color-chakra-plexo)" },
+  { label: "Mapas de Tarot", color: "var(--color-chakra-plexo)" },
   { label: "Sanación akáshica", color: "var(--color-chakra-corazon)" },
   { label: "Matriz del Destino", color: "var(--color-chakra-garganta)" },
-  { label: "Código Personal", color: "var(--color-chakra-tercer-ojo)" },
   { label: "Limpieza energética", color: "var(--color-chakra-corona)" },
   { label: "Chakras", color: "var(--color-chakra-raiz)" },
   { label: "Péndulo hebreo", color: "var(--color-chakra-sacro)" },
