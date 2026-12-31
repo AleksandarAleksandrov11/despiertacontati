@@ -34,6 +34,8 @@ Los productos y precios están en `content/tienda.ts`. Cada producto con precio 
 ## Calculadora de la Matriz del Destino
 
 - Página: `/calculadora/matriz-del-destino` (`/calculadora` redirige a ella). Las fechas y los nombres viajan en la URL (`?fecha=1985-03-15&nombre=Laura`), así que cada resultado se puede compartir.
+- Con `?tipo=relacion&fecha1=...&fecha2=...&vinculo=amor` se calcula la matriz de una relación (amor, amistad o trabajo).
+- Las tres lecturas gratuitas (centro, talento y aprendizaje) salen de `content/interpretaciones.json` a través de `/api/matriz/lectura`. El resto de los textos de Tati vive en su panel privado, fuera de este repositorio.
 - El cálculo está en `lib/matriz.ts` (método de los 22 arcanos) y la posición de cada punto del octograma en `lib/matriz-geometria.ts`, que usan tanto la animación como el PDF.
 - El PDF gratuito se genera al vuelo en `/api/matriz/pdf` con React PDF (`lib/pdf`). No se guarda nada: cada descarga se calcula con los datos de la URL.
 - La compra del análisis usa la misma caja de compra que la tienda, con la fecha y el nombre ya escritos en el mensaje de WhatsApp.
