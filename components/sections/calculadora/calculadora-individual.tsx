@@ -11,15 +11,18 @@ import { BuyBox } from "@/components/sections/tienda/buy-box";
 import { Button } from "@/components/ui/button";
 import { WhatsappIcon } from "@/components/ui/icons";
 import { TrackedAnchor } from "@/components/ui/tracked";
+import type { Genero } from "@/lib/interpretaciones";
 import { calcularMatriz, fechaParam, fechaTexto, fechaValida, limpiarNombre, parsearFecha } from "@/lib/matriz";
 import { productHref } from "@/lib/tienda";
 import { whatsappHref } from "@/lib/utils";
-import { FechaCampos, fechaVacia, type FechaForm } from "./fecha-campos";
+import { aFecha, desdeFecha, FechaCampos, type FechaForm } from "./fecha-campos";
 import { CalculadoraHero, ResultadosSection } from "./layout";
-import { BloqueadaCard, LecturaCard, PropositoCard, TrioCard } from "./lectura";
+import { BloqueadaCard, Claves, PropositoCard } from "./lectura";
+import { LecturaTati } from "./lectura-tati";
 import { Linaje } from "./linaje";
 import { MatrizEscena } from "./matriz-escena";
 import { PdfButton } from "./pdf-card";
+import { Segmentado } from "./segmentado";
 
 function Descubrelo({ href, label }: { href: string; label: string }) {
   return (
@@ -29,11 +32,7 @@ function Descubrelo({ href, label }: { href: string; label: string }) {
   );
 }
 
-function toForm(fecha: { dia: number; mes: number; anio: number } | null, nombre: string): FechaForm {
-  return fecha ? { dia: String(fecha.dia), mes: String(fecha.mes), anio: String(fecha.anio), nombre } : { ...fechaVacia, nombre };
-}
-
-export function CalculadoraIndividual({ producto, heading }: { producto: Producto; heading: ReactNode }) {
+export function CalculadoraIndividual({ producto, heading, selector }: { producto: Producto; heading: ReactNode; selector: ReactNode }) {
   const copy = calculadoraIndividual;
   const params = useSearchParams();
   const router = useRouter();
@@ -41,7 +40,9 @@ export function CalculadoraIndividual({ producto, heading }: { producto: Product
   const lenis = useLenis();
   const fecha = parsearFecha(params.get("fecha"));
   const nombre = limpiarNombre(params.get("nombre"));
-  const [form, setForm] = useState<FechaForm>(() => toForm(fecha, nombre));
+  const genero: Genero = params.get("genero") === "masculino" ? "masculino" : "femenino";
+  const [form, setForm] = useState<FechaForm>(() => desdeFecha(fecha, nombre));
+  const [generoForm, setGeneroForm] = useState<Genero>(genero);
   const [invalid, setInvalid] = useState(false);
   const [run, setRun] = useState(0);
   const [instant] = useState(() => typeof window !== "undefined" && window.location.hash === "#lectura-completa");
@@ -70,13 +71,13 @@ export function CalculadoraIndividual({ producto, heading }: { producto: Product
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const candidata = { dia: Number(form.dia), mes: Number(form.mes), anio: Number(form.anio) };
+    const candidata = aFecha(form);
     if (!fechaValida(candidata)) {
       setInvalid(true);
       return;
     }
     setInvalid(false);
-    const query = new URLSearchParams({ fecha: fechaParam(candidata) });
+    const query = new URLSearchParams({ fecha: fechaParam(candidata), genero: generoForm });
     const limpio = limpiarNombre(form.nombre);
     if (limpio) query.set("nombre", limpio);
     track("calcular_matriz", { tipo: "individual" });
@@ -95,7 +96,9 @@ export function CalculadoraIndividual({ producto, heading }: { producto: Product
     <>
       <CalculadoraHero heading={heading}>
         <form onSubmit={onSubmit} noValidate className="rounded-[1.25rem] bg-crema/90 p-6 shadow-[0_30px_70px_-45px_rgba(63,46,58,0.45)] backdrop-blur sm:p-9">
+          {selector}
           <FechaCampos idPrefix="matriz" value={form} onChange={setForm} invalid={invalid} legend={copy.formTitle} />
+          <Segmentado name="genero" legend={calculadoraForm.genero} options={calculadoraForm.generos} value={generoForm} onChange={setGeneroForm} className="mt-4" />
           <p aria-live="polite" className="mt-3 min-h-6 text-sm text-rosa-deep">
             {invalid ? calculadoraForm.error : ""}
           </p>
@@ -144,42 +147,11 @@ export function CalculadoraIndividual({ producto, heading }: { producto: Product
           </section>
 
           <ResultadosSection id="lectura" eyebrow={copy.resultadosEyebrow} title={copy.resultadosTitle} tone="crema">
-            <div className="grid gap-5 lg:grid-cols-12">
-              <LecturaCard
-                className="lg:col-span-12"
-                size="lg"
-                label={copy.posiciones.centro.label}
-                intro={copy.posiciones.centro.text}
-                numero={matriz.puntos.e}
-                text={arcano(matriz.puntos.e)?.luz ?? ""}
-              />
-              <LecturaCard
-                className="lg:col-span-6"
-                label={copy.posiciones.energia.label}
-                intro={copy.posiciones.energia.text}
-                numero={matriz.puntos.a}
-                text={matriz.puntos.a === matriz.puntos.e ? copy.repetida : (arcano(matriz.puntos.a)?.luz ?? "")}
-              />
-              <LecturaCard
-                className="lg:col-span-6"
-                label={copy.posiciones.talento.label}
-                intro={copy.posiciones.talento.text}
-                numero={matriz.puntos.b}
-                text={arcano(matriz.puntos.b)?.talento ?? ""}
-              />
-              <TrioCard
-                className="lg:col-span-6"
-                label={copy.trios.talentos.label}
-                intro={copy.trios.talentos.text}
-                numeros={[matriz.puntos.b, matriz.puntos.b2, matriz.puntos.b1]}
-              />
-              <TrioCard
-                className="lg:col-span-6"
-                label={copy.trios.cola.label}
-                intro={copy.trios.cola.text}
-                numeros={[matriz.puntos.d1, matriz.puntos.d2, matriz.puntos.d]}
-              />
-            </div>
+            <LecturaTati fecha={fecha} genero={genero} puntos={matriz.puntos} />
+          </ResultadosSection>
+
+          <ResultadosSection id="claves" eyebrow={copy.claves.eyebrow} title={copy.claves.title} text={copy.claves.text} tone="rosa">
+            <Claves items={copy.claves.items(matriz)} />
           </ResultadosSection>
 
           <ResultadosSection id="propositos" eyebrow={copy.propositos.eyebrow} title={copy.propositos.title} text={copy.propositos.text} tone="lavanda">
@@ -234,10 +206,10 @@ export function CalculadoraIndividual({ producto, heading }: { producto: Product
             <ul className="grid gap-5 md:grid-cols-2">
               <li>
                 <BloqueadaCard
-                  label={copy.bloqueadas.aprendizajes.label}
-                  intro={copy.bloqueadas.aprendizajes.text}
-                  numero={matriz.puntos.d}
-                  text={arcano(matriz.puntos.d)?.sombra ?? ""}
+                  label={copy.bloqueadas.amor.label}
+                  intro={copy.bloqueadas.amor.text}
+                  numero={matriz.puntos.amor}
+                  text={arcano(matriz.puntos.amor)?.amor ?? ""}
                   lock={copy.bloqueadas.lock}
                 />
               </li>

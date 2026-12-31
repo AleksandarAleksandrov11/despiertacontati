@@ -182,6 +182,13 @@ export function calcularMatriz(fecha: Fecha): Matriz {
   return completar(base(fecha));
 }
 
+export function calcularRelacion(primera: Fecha, segunda: Fecha): Matriz {
+  const uno = base(primera);
+  const dos = base(segunda);
+  const suma = (key: keyof Base) => reducir(uno[key] + dos[key]);
+  return completar({ a: suma("a"), b: suma("b"), c: suma("c"), d: suma("d"), e: suma("e"), f: suma("f"), g: suma("g"), h: suma("h"), i: suma("i") });
+}
+
 export function edadCumplida({ dia, mes, anio }: Fecha, hoy = new Date()) {
   const antesDelCumple = hoy.getMonth() + 1 < mes || (hoy.getMonth() + 1 === mes && hoy.getDate() < dia);
   return hoy.getFullYear() - anio - (antesDelCumple ? 1 : 0);

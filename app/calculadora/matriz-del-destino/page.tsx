@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { calculadoraFaqs, calculadoraIndividual, calculadoraQueEs, rutasCalculadora } from "@/content/calculadora";
 import { getProducto } from "@/content/tienda";
-import { CalculadoraIndividual } from "@/components/sections/calculadora/calculadora-individual";
+import { Calculadora } from "@/components/sections/calculadora/calculadora";
 import { HeroFallback, HeroHeading } from "@/components/sections/calculadora/hero-heading";
 import { FaqSection } from "@/components/sections/faq-section";
 import { BrandSymbol } from "@/components/ui/brand-symbol";
@@ -12,7 +12,7 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 const description =
-  "Calcula gratis tu Matriz del Destino con tu fecha de nacimiento: mira cómo se construye, descubre tu energía personal, tu centro, tu talento y tus propósitos, y descarga tu PDF.";
+  "Calcula gratis tu Matriz del Destino con tu fecha de nacimiento: tu centro, tu talento, tu aprendizaje y las claves de tu matriz, con PDF. También para relaciones.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Calcula tu Matriz del Destino gratis | Despierta con Tati",
@@ -35,7 +35,7 @@ export default function MatrizIndividualPage() {
         ])}
       />
       <Suspense fallback={<HeroFallback heading={heading} campos={1} />}>
-        <CalculadoraIndividual producto={producto} heading={heading} />
+        <Calculadora producto={producto} heading={heading} />
       </Suspense>
 
       <Section tone="salvia" labelledBy="que-es-matriz">

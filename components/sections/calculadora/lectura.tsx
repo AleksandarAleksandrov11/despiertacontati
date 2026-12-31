@@ -24,49 +24,29 @@ export function ArcanoTitle({ numero, size = "md" }: { numero: number; size?: "m
   );
 }
 
-export function LecturaCard({
-  label,
-  intro,
-  numero,
-  text,
-  size = "md",
-  className,
-}: {
-  label: string;
-  intro: string;
-  numero: number;
-  text: string;
-  size?: "md" | "lg";
-  className?: string;
-}) {
-  return (
-    <article className={cn("rounded-[1.25rem] bg-crema p-7 shadow-[0_30px_70px_-50px_rgba(63,46,58,0.5)] sm:p-9", className)}>
-      <p className="eyebrow">{label}</p>
-      <p className="mt-2 text-sm text-ink-soft">{intro}</p>
-      <div className="mt-6">
-        <ArcanoTitle numero={numero} size={size} />
-      </div>
-      <p className={cn("mt-6 text-ink", size === "lg" && "text-lead")}>{text}</p>
-    </article>
-  );
-}
+export type Clave = { eyebrow?: string; label: string; text: string; numeros: number[] };
 
-export function TrioCard({ label, intro, numeros, className }: { label: string; intro: string; numeros: number[]; className?: string }) {
+export function Claves({ items, className = "xl:grid-cols-4" }: { items: Clave[]; className?: string }) {
   return (
-    <article className={cn("rounded-[1.25rem] bg-rosa-polvo/60 p-7 sm:p-8", className)}>
-      <p className="eyebrow">{label}</p>
-      <p className="mt-2 text-sm text-ink-soft">{intro}</p>
-      <ol className="mt-6 grid gap-3 sm:grid-cols-3">
-        {numeros.map((numero, index) => (
-          <li key={index} className="flex items-center gap-3 rounded-2xl bg-crema px-4 py-3">
-            <span className="nums grid size-11 shrink-0 place-items-center rounded-full bg-crema font-serif text-[1.35rem] text-ciruela ring-1 ring-dorado/60">
-              {numero}
-            </span>
-            <span className="font-serif text-[1.15rem] leading-tight text-ciruela">{arcano(numero)?.nombre}</span>
-          </li>
-        ))}
-      </ol>
-    </article>
+    <ul className={cn("grid gap-5 sm:grid-cols-2", className)}>
+      {items.map((item) => (
+        <li key={item.label} className={cn("flex flex-col rounded-[1.25rem] bg-crema/90 p-7", item.numeros.length > 1 && "sm:col-span-2")}>
+          {item.eyebrow && <p className="eyebrow mb-3">{item.eyebrow}</p>}
+          <h3 className="font-serif text-[1.55rem] leading-tight text-ciruela">{item.label}</h3>
+          <p className="mt-2 flex-1 text-sm text-ink-soft">{item.text}</p>
+          <ol className={cn("mt-6 grid gap-3 border-t border-ciruela/10 pt-5", item.numeros.length > 1 && "sm:grid-cols-3")}>
+            {item.numeros.map((numero, index) => (
+              <li key={index} className="flex items-center gap-3">
+                <span className="nums grid size-12 shrink-0 place-items-center rounded-full bg-crema font-serif text-[1.45rem] text-ciruela ring-1 ring-dorado/60">
+                  {numero}
+                </span>
+                <span className="font-serif text-[1.15rem] leading-tight text-ciruela">{arcano(numero)?.nombre}</span>
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ul>
   );
 }
 

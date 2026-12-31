@@ -44,7 +44,7 @@ const nextConfig: NextConfig = {
       { source: "/tienda/un-espacio-para-tu-mente", destination: "/tienda/vuelve-a-ti", permanent: true },
       { source: "/tienda/conecta-contigo", destination: "/tienda/vuelve-a-ti", permanent: true },
       { source: "/tienda/camino-6-semanas-meditacion", destination: "/tienda/vuelve-a-ti", permanent: true },
-      { source: "/calculadora/compatibilidad-de-pareja", destination: "/calculadora/matriz-del-destino", permanent: false },
+      { source: "/calculadora/compatibilidad-de-pareja", destination: "/calculadora/matriz-del-destino?tipo=relacion", permanent: false },
       { source: "/calculadora", destination: "/calculadora/matriz-del-destino", permanent: true },
       { source: "/calculadora/codigo-personal", destination: "/calculadora/matriz-del-destino", permanent: true },
       { source: "/servicios/autoconocimiento", destination: "/servicios/matriz-del-destino", permanent: true },

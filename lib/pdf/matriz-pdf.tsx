@@ -509,7 +509,7 @@ function PaginasIndividual({ datos }: { datos: DatosPdf }) {
         <Fondo tono="rosa" />
         <Encabezado eyebrow={copy.bloqueadas.eyebrow} title={calculadoraPdf.bloqueadoTitle} text={copy.bloqueadas.text} />
         {[
-          { copy: copy.bloqueadas.aprendizajes, numero: p.d, text: arcano(p.d)?.sombra ?? "" },
+          { copy: copy.bloqueadas.amor, numero: p.amor, text: arcano(p.amor)?.amor ?? "" },
           { copy: copy.bloqueadas.material, numero: p.dinero, text: arcano(p.dinero)?.dinero ?? "" },
           { copy: copy.bloqueadas.linaje, numero: p.k, text: arcano(p.k)?.sombra ?? "" },
         ].map((item) => (

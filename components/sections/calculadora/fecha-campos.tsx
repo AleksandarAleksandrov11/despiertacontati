@@ -2,11 +2,20 @@
 
 import { ChevronDown } from "lucide-react";
 import { calculadoraForm, meses } from "@/content/calculadora";
+import type { Fecha } from "@/lib/matriz";
 import { cn } from "@/lib/utils";
 
 export type FechaForm = { dia: string; mes: string; anio: string; nombre: string };
 
 export const fechaVacia: FechaForm = { dia: "", mes: "", anio: "", nombre: "" };
+
+export function desdeFecha(fecha: Fecha | null, nombre: string): FechaForm {
+  return fecha ? { dia: String(fecha.dia), mes: String(fecha.mes), anio: String(fecha.anio), nombre } : { ...fechaVacia, nombre };
+}
+
+export function aFecha(form: FechaForm): Fecha {
+  return { dia: Number(form.dia), mes: Number(form.mes), anio: Number(form.anio) };
+}
 
 const dias = Array.from({ length: 31 }, (_, index) => String(index + 1));
 const anioActual = new Date().getFullYear();
@@ -71,6 +80,7 @@ export function FechaCampos({
   invalid,
   showName = true,
   legend,
+  nombreHint = calculadoraForm.nombreHint,
 }: {
   idPrefix: string;
   value: FechaForm;
@@ -78,6 +88,7 @@ export function FechaCampos({
   invalid: boolean;
   showName?: boolean;
   legend?: string;
+  nombreHint?: string;
 }) {
   const copy = calculadoraForm;
   const set = (key: keyof FechaForm) => (next: string) => onChange({ ...value, [key]: next });
@@ -123,12 +134,14 @@ export function FechaCampos({
             maxLength={40}
             autoComplete="given-name"
             onChange={(event) => set("nombre")(event.target.value)}
-            aria-describedby={`${idPrefix}-nombre-hint`}
+            aria-describedby={nombreHint ? `${idPrefix}-nombre-hint` : undefined}
             className={cn(fieldClass, "pr-4")}
           />
-          <p id={`${idPrefix}-nombre-hint`} className="mt-1.5 text-sm text-ink-soft">
-            {copy.nombreHint}
-          </p>
+          {nombreHint && (
+            <p id={`${idPrefix}-nombre-hint`} className="mt-1.5 text-sm text-ink-soft">
+              {nombreHint}
+            </p>
+          )}
         </div>
       )}
     </fieldset>

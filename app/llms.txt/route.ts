@@ -65,7 +65,7 @@ Compra por WhatsApp desde la ficha de cada producto. Los datos de pago se facili
 ${tienda()}
 
 ## Calculadora gratuita
-- [Matriz del Destino](${absoluteUrl(rutasCalculadora.individual)}): con la fecha de nacimiento muestra la matriz completa, la energía personal, el centro, el talento, el linaje y los cuatro propósitos, con un PDF gratuito.
+- [Matriz del Destino](${absoluteUrl(rutasCalculadora.individual)}): con la fecha de nacimiento muestra la matriz, tres lecturas escritas (centro, talento y aprendizaje), las cinco llaves, el linaje y los cuatro propósitos, con un PDF gratuito. También calcula la matriz de una relación de amor, amistad o trabajo con las dos fechas de nacimiento.
 El análisis de la matriz, en una sesión en directo de 50 minutos con Tati, se pide por WhatsApp desde la propia calculadora.
 
 ## Contacto
