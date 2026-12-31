@@ -11,13 +11,13 @@ import { ArcanoTitle } from "./lectura";
 const esTitulo = (parrafo: string) => parrafo.length < 60 && !/[.:;!?]$/.test(parrafo);
 
 function Parrafos({ parrafos }: { parrafos: string[] }) {
-  return parrafos.map((parrafo) =>
+  return parrafos.map((parrafo, index) =>
     esTitulo(parrafo) ? (
-      <h4 key={parrafo} className="mt-7 font-serif text-[1.4rem] leading-tight text-ciruela">
+      <h4 key={index} className="mt-7 font-serif text-[1.4rem] leading-tight text-ciruela">
         {parrafo}
       </h4>
     ) : (
-      <p key={parrafo} className="mt-4 whitespace-pre-line text-ink">
+      <p key={index} className="mt-4 whitespace-pre-line text-ink">
         {parrafo}
       </p>
     ),

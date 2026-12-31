@@ -26,6 +26,8 @@ Scripts disponibles: `npm run dev`, `npm run build`, `npm run start` y `npm run 
 | Variable | Uso |
 | --- | --- |
 | `LECTURA_COMPLETA_CLAVE` | Clave privada para generar la lectura completa de la Matriz del Destino en `/api/matriz/completa?fecha=AAAA-MM-DD&nombre=Nombre&clave=...`. Sin ella, la ruta responde 404. |
+| `PANEL_MATRIZ_URL` | Dirección de `textos.php` en el panel privado de Tati, de donde salen las tres lecturas gratuitas. |
+| `PANEL_MATRIZ_CLAVE` | Clave de esa dirección, la misma que `sync_key` en la configuración del panel. |
 
 ## Tienda
 
@@ -35,7 +37,7 @@ Los productos y precios están en `content/tienda.ts`. Cada producto con precio 
 
 - Página: `/calculadora/matriz-del-destino` (`/calculadora` redirige a ella). Las fechas y los nombres viajan en la URL (`?fecha=1985-03-15&nombre=Laura`), así que cada resultado se puede compartir.
 - Con `?tipo=relacion&fecha1=...&fecha2=...&vinculo=amor` se calcula la matriz de una relación (amor, amistad o trabajo).
-- Las tres lecturas gratuitas (centro, talento y aprendizaje) salen de `content/interpretaciones.json` a través de `/api/matriz/lectura`. El resto de los textos de Tati vive en su panel privado, fuera de este repositorio.
+- Las tres lecturas gratuitas (centro, talento y aprendizaje) salen de `content/interpretaciones.json` a través de `/api/matriz/lectura`. Con las dos variables `PANEL_MATRIZ_*`, los textos se leen del panel de Tati como mucho una vez por hora, y ese archivo queda como copia si el panel no responde. El resto de los textos de Tati vive en su panel privado, fuera de este repositorio.
 - El cálculo está en `lib/matriz.ts` (método de los 22 arcanos) y la posición de cada punto del octograma en `lib/matriz-geometria.ts`, que usan tanto la animación como el PDF.
 - El PDF gratuito se genera al vuelo en `/api/matriz/pdf` con React PDF (`lib/pdf`). No se guarda nada: cada descarga se calcula con los datos de la URL.
 - La compra del análisis usa la misma caja de compra que la tienda, con la fecha y el nombre ya escritos en el mensaje de WhatsApp.
